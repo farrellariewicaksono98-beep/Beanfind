@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="Discover and source Indonesian green coffee beans that match your coffee identity.">
+  <title>BEANFIND — Find your coffee identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+    :root {
+      --forest: #173d32;
+      --deep: #285747;
+      --sage: #a9b99d;
+      --cream: #f3f0e6;
+      --paper: #fbfaf5;
+      --clay: #bd7653;
+      --ink: #1e2923;
+      --muted: #68746d;
+      --line: #e4e6dc;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --head: "Manrope", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--deep); font: 700 11px var(--head); letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 1px; background: var(--clay); }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; background: var(--forest); color: #fff; font: 700 12px var(--head); letter-spacing: .03em; transition: background .2s, transform .2s, border-color .2s; }
+    .button:hover { background: var(--deep); transform: translateY(-2px); }
+    .button-light { color: var(--forest); background: var(--paper); }
+    .button-light:hover { color: white; }
+    .button-outline { color: var(--forest); border-color: #b6c1b6; background: transparent; }
+    .button-outline:hover { color: white; border-color: var(--forest); }
+    .arrow { font-size: 17px; line-height: 0; }
+    .topbar { position: sticky; z-index: 20; top: 0; height: 76px; border-bottom: 1px solid rgba(30,41,35,.07); background: rgba(251,250,245,.94); backdrop-filter: blur(12px); }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--forest); font: 800 17px var(--head); letter-spacing: .12em; }
+    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--forest); border-radius: 50%; }
+    .brand-mark svg { width: 13px; }
+    .nav-links { display: flex; align-items: center; gap: 36px; color: #47574e; font-size: 12px; font-weight: 600; }
+    .nav-links a:hover { color: var(--clay); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .login { padding: 0; border: 0; background: none; color: var(--forest); font: 700 12px var(--head); }
+    .nav-cta { min-height: 40px; padding: 0 16px; }
+    .menu-toggle { display: none; width: 42px; height: 40px; border: 1px solid var(--line); background: none; color: var(--forest); }
+    .hero { position: relative; min-height: 650px; overflow: hidden; display: grid; align-items: center; color: white; background: var(--forest); }
+    .hero-photo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,42,34,.91) 0%, rgba(19,53,43,.78) 43%, rgba(21,46,37,.28) 100%), url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2200&q=85") center 52% / cover; transform: scale(1.025); animation: hero-reveal 1.4s ease both; }
+    #vanta-net { position: absolute; inset: 0; opacity: .3; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 88px 0 98px; }
+    .hero-copy { max-width: 660px; animation: rise .8s .12s both; }
+    .hero .eyebrow { color: #c5d0bf; }
+    .hero h1 { max-width: 650px; margin: 24px 0 20px; font: 500 clamp(43px, 5.3vw, 68px)/1.07 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { color: #d4dfcc; font-weight: 500; }
+    .hero-copy > p { max-width: 505px; margin: 0; color: rgba(255,255,255,.77); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 34px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; color: rgba(255,255,255,.7); font-size: 11px; }
+    .hero-note span { color: #d29a7a; font-size: 16px; }
+    .hero-stamp { position: absolute; z-index: 2; right: 7%; bottom: 11%; width: 116px; height: 116px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: white; text-align: center; transform: rotate(9deg); }
+    .hero-stamp:before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.33); border-radius: 50%; }
+    .hero-stamp span { max-width: 70px; font: 600 10px/1.5 var(--head); letter-spacing: .12em; text-transform: uppercase; }
+    .hero-index { position: absolute; right: 28px; bottom: 28px; color: rgba(255,255,255,.55); font-size: 10px; letter-spacing: .13em; }
+    .intro-strip { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .strip-inner p { margin: 0; color: var(--muted); font: 500 11px var(--head); letter-spacing: .08em; text-transform: uppercase; }
+    .origins { display: flex; gap: clamp(15px,3vw,42px); color: var(--forest); font: 700 11px var(--head); letter-spacing: .06em; }
+    section { scroll-margin-top: 76px; }
+    .section-pad { padding: 108px 0; }
+    .section-heading { max-width: 620px; margin-bottom: 48px; }
+    .section-heading h2 { margin: 16px 0; color: var(--forest); font: 500 clamp(36px,4.2vw,52px)/1.12 var(--serif); letter-spacing: -.035em; }
+    .section-heading p { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .how { background: var(--cream); }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: #dce1d7; border: 1px solid #dce1d7; }
+    .step { min-height: 290px; padding: 30px 30px 32px; background: var(--cream); transition: background .3s, transform .3s; }
+    .step:hover { position: relative; z-index: 1; background: #fffdf7; transform: translateY(-5px); }
+    .step-top { display: flex; align-items: center; justify-content: space-between; color: var(--deep); font: 700 11px var(--head); letter-spacing: .13em; }
+    .step-visual { position: relative; width: 64px; height: 64px; display: grid; place-items: center; margin: 30px 0 19px; border: 1px solid #c4cdbf; border-radius: 50%; color: var(--deep); }
+    .step-visual:after { content: ""; position: absolute; width: 7px; height: 7px; right: -2px; top: 12px; border-radius: 50%; background: var(--clay); }
+    .step-visual svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+    .step h3 { margin: 0 0 10px; color: var(--forest); font: 800 13px var(--head); letter-spacing: .12em; }
+    .step p { max-width: 270px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .discovery { background: var(--paper); }
+    .discovery-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 42px; }
+    .discovery-head .section-heading { margin: 0; }
+    .discovery-head .section-heading h2 { margin-bottom: 10px; }
+    .discovery-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 32px; align-items: start; }
+    .filters { position: sticky; top: 98px; padding: 23px; border: 1px solid var(--line); background: #fff; }
+    .filters-title { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .filters-title h3 { margin: 0; color: var(--forest); font: 800 13px var(--head); }
+    .text-button { padding: 0; border: 0; background: none; color: var(--deep); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+    .filter-group { padding: 17px 0; border-bottom: 1px solid #edf0e9; }
+    .filter-group:last-child { padding-bottom: 0; border-bottom: 0; }
+    .filter-label { display: block; margin-bottom: 11px; color: var(--ink); font: 700 11px var(--head); }
+    .filter-hint { display: block; margin: -5px 0 11px; color: #7d8780; font-size: 10px; line-height: 1.5; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { min-height: 29px; padding: 5px 9px; border: 1px solid #e0e5dc; border-radius: 2px; background: transparent; color: #536058; font-size: 10px; transition: .2s; }
+    .chip:hover { border-color: var(--sage); }
+    .chip[aria-pressed="true"] { border-color: var(--forest); background: var(--forest); color: white; }
+    .custom-row { display: flex; gap: 6px; margin-top: 9px; }
+    .custom-row input, .budget-input, .select { min-width: 0; height: 35px; border: 1px solid #e0e5dc; border-radius: 2px; background: #fff; color: var(--ink); font-size: 11px; }
+    .custom-row input { flex: 1; padding: 0 9px; }
+    .custom-row button { width: 35px; border: 0; background: var(--deep); color: white; font-size: 18px; }
+    .custom-chip { display: inline-flex; align-items: center; gap: 6px; }
+    .custom-chip i { font-style: normal; opacity: .7; }
+    .select { width: 100%; padding: 0 9px; }
+    .budget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .budget-field span { display: block; margin: 0 0 5px; color: #818b83; font-size: 9px; }
+    .budget-input { width: 100%; padding: 0 8px; }
+    .results-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 17px; }
+    .results-count { color: var(--muted); font-size: 12px; }
+    .results-count strong { color: var(--forest); }
+    .sort-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+    .sort-label select { border: 0; background: transparent; color: var(--forest); font: 700 11px var(--head); }
+    .products { display: grid; gap: 14px; }
+    .product-card { display: grid; grid-template-columns: 205px minmax(0,1fr) 126px; min-height: 184px; overflow: hidden; border: 1px solid var(--line); background: #fff; transition: box-shadow .25s, transform .25s; }
+    .product-card:hover { box-shadow: 0 12px 30px rgba(27,54,42,.08); transform: translateY(-2px); }
+    .product-image { position: relative; min-height: 184px; overflow: hidden; background: #d8ddce; }
+    .product-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .6s; }
+    .product-card:hover .product-image img { transform: scale(1.06); }
+    .product-origin-tag { position: absolute; left: 11px; bottom: 11px; padding: 6px 8px; background: rgba(251,250,245,.94); color: var(--forest); font: 700 9px var(--head); letter-spacing: .06em; text-transform: uppercase; }
+    .product-info { padding: 20px 20px 16px; }
+    .product-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
+    .meta-tag { color: var(--deep); font: 700 9px var(--head); letter-spacing: .06em; text-transform: uppercase; }
+    .meta-tag + .meta-tag:before { content: "·"; padding-right: 7px; color: var(--clay); }
+    .product-info h3 { margin: 0 0 5px; color: var(--forest); font: 700 17px var(--head); }
+    .supplier { margin: 0 0 13px; color: var(--muted); font-size: 10px; }
+    .flavors { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flavor { padding: 5px 7px; border-radius: 2px; background: #f3f5ef; color: #536058; font-size: 9px; }
+    .supplier-location { margin: 12px 0 0; color: #79837d; font-size: 10px; }
+    .product-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; padding: 18px 15px 15px 0; text-align: right; }
+    .score { color: var(--forest); font: 800 20px var(--head); }
+    .score small { display: block; margin-top: 1px; color: #8b948d; font: 500 9px var(--sans); }
+    .price { color: var(--ink); font: 700 12px var(--head); white-space: nowrap; }
+    .price small { display: block; margin-top: 3px; color: #848d87; font: 400 9px var(--sans); }
+    .sample-button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border: 1px solid #ced8cc; background: transparent; color: var(--forest); font: 700 9px var(--head); text-decoration: none; }
+    .sample-button:hover { background: var(--forest); color: white; }
+    .product-info h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+    .product-info h3 a:hover { text-decoration-color: var(--clay); }
+    .compare-button[aria-pressed="true"] { border-color: var(--forest); background: #e8eee4; }
+    .compare-tray { position: fixed; z-index: 25; left: 50%; bottom: 82px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 12px 14px; border: 1px solid rgba(255,255,255,.16); background: var(--forest); color: white; box-shadow: 0 12px 32px rgba(16,46,37,.24); transform: translateX(-50%); }
+    .compare-tray[hidden] { display: none; }
+    .compare-tray span { font-size: 11px; white-space: nowrap; }
+    .compare-tray button { min-height: 34px; padding: 0 12px; border: 1px solid #c8d6c6; background: transparent; color: white; font: 700 10px var(--head); }
+    .compare-tray button:disabled { opacity: .48; cursor: not-allowed; }
+    .compare-dialog { width: min(940px, calc(100% - 28px)); max-width: none; max-height: 85vh; padding: 28px; border: 0; background: var(--paper); color: var(--ink); }
+    .compare-dialog::backdrop { background: rgba(15,35,27,.68); backdrop-filter: blur(3px); }
+    .compare-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .compare-dialog h2 { margin: 8px 0 18px; color: var(--forest); font: 500 34px var(--serif); }
+    .compare-close { width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; color: var(--forest); font-size: 20px; }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .compare-table th, .compare-table td { min-width: 120px; padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .compare-table th { color: var(--forest); font: 700 11px var(--head); }
+    .compare-table td:first-child { color: var(--muted); font-weight: 700; }
+    .assistant-launcher { position: fixed; z-index: 31; right: 22px; bottom: 20px; min-height: 48px; display: inline-flex; align-items: center; gap: 9px; padding: 0 17px; border: 1px solid #d5dfd2; background: var(--forest); color: white; box-shadow: 0 8px 26px rgba(16,46,37,.23); font: 700 11px var(--head); }
+    .assistant-launcher:hover { background: var(--deep); transform: translateY(-2px); }
+    .assistant-dot { width: 7px; height: 7px; border-radius: 50%; background: #c8d6bf; box-shadow: 0 0 0 4px rgba(200,214,191,.16); }
+    .assistant-panel { position: fixed; z-index: 32; inset: auto 22px 80px auto; width: min(390px, calc(100vw - 28px)); height: min(570px, calc(100dvh - 110px)); max-height: 640px; margin: 0; padding: 0; overflow: hidden; border: 1px solid #dfe4da; background: var(--paper); color: var(--ink); box-shadow: 0 20px 70px rgba(16,46,37,.25); grid-template-rows: auto 1fr auto auto; }
+    .assistant-panel[open] { display: grid; animation: assistant-in .22s ease-out both; }
+    .assistant-panel::backdrop { background: transparent; }
+    .assistant-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--forest); color: white; }
+    .assistant-head-title { display: flex; align-items: center; gap: 10px; }
+    .assistant-avatar { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #d3ddce; font-size: 15px; }
+    .assistant-head h2 { margin: 0; font: 700 12px var(--head); }
+    .assistant-mode { margin-top: 3px; color: rgba(255,255,255,.69); font-size: 9px; }
+    .assistant-close { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: white; font-size: 19px; }
+    .assistant-messages { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding: 17px; }
+    .chat-message { max-width: 92%; padding: 11px 12px; font-size: 11px; line-height: 1.65; white-space: pre-line; }
+    .chat-assistant { align-self: flex-start; border: 1px solid var(--line); background: white; color: #435148; }
+    .chat-user { align-self: flex-end; background: #e8eee4; color: var(--forest); }
+    .chat-error { border-color: #e5c4b5; background: #fff7f2; color: #794a36; }
+    .chat-recommendations { display: grid; gap: 6px; margin-top: 10px; }
+    .chat-recommendation { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 9px; border: 1px solid var(--line); background: var(--paper); color: var(--forest); text-decoration: none; }
+    .chat-recommendation:hover { border-color: var(--sage); }
+    .chat-recommendation strong { font: 700 10px var(--head); }
+    .chat-recommendation span { color: var(--muted); font-size: 9px; white-space: nowrap; }
+    .assistant-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 15px 12px; }
+    .assistant-suggestions button { min-height: 28px; padding: 0 9px; border: 1px solid #dfe4da; background: transparent; color: var(--deep); font-size: 9px; }
+    .assistant-suggestions button:hover { border-color: var(--forest); background: #f0f3eb; }
+    .assistant-form { display: flex; gap: 7px; padding: 12px 14px; border-top: 1px solid var(--line); background: white; }
+    .assistant-form input { min-width: 0; flex: 1; height: 39px; padding: 0 10px; border: 1px solid var(--line); color: var(--ink); font-size: 11px; }
+    .assistant-form input:focus { outline: 2px solid rgba(169,185,157,.6); outline-offset: 1px; }
+    .assistant-form button { min-width: 44px; border: 0; background: var(--forest); color: white; font-size: 17px; }
+    .assistant-form button:disabled { opacity: .6; cursor: wait; }
+    .assistant-note { margin: 0; padding: 0 14px 10px; background: white; color: #7d8780; font-size: 9px; line-height: 1.5; }
+    @keyframes assistant-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+    .support-band { padding: 34px; background: var(--forest); color: white; }
+    .support-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .support-band h2 { margin: 0 0 7px; font: 500 clamp(26px,3vw,36px) var(--serif); }
+    .support-band p { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .support-actions a { display: inline-flex; min-height: 42px; align-items: center; padding: 0 14px; border: 1px solid rgba(255,255,255,.55); color: white; font: 700 10px var(--head); }
+    .support-actions a:first-child { border-color: var(--paper); background: var(--paper); color: var(--forest); }
+    .empty-state { padding: 54px 25px; border: 1px dashed #cbd4c8; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 8px; color: var(--forest); font: 700 16px var(--head); }
+    .purpose { position: relative; overflow: hidden; padding: 104px 0; background: var(--forest); color: white; }
+    .purpose:after { content: ""; position: absolute; right: -100px; top: -190px; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 84px rgba(255,255,255,.02); pointer-events: none; }
+    .purpose-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .85fr; gap: 80px; align-items: center; }
+    .purpose .eyebrow { color: #c7d2c2; }
+    .purpose h2 { max-width: 570px; margin: 17px 0 20px; font: 500 clamp(37px,4.4vw,55px)/1.12 var(--serif); letter-spacing: -.035em; }
+    .purpose h2 em { color: #c8d6bf; }
+    .purpose-copy { max-width: 500px; color: rgba(255,255,255,.73); font-size: 14px; line-height: 1.9; }
+    .purpose-points { display: flex; gap: 28px; margin-top: 30px; }
+    .purpose-point { padding-left: 12px; border-left: 1px solid #bd7653; }
+    .purpose-point strong { display: block; font: 700 14px var(--head); }
+    .purpose-point span { color: rgba(255,255,255,.61); font-size: 10px; }
+    .botanical { position: relative; display: grid; place-items: center; min-height: 330px; }
+    .lottie-orbit { position: absolute; inset: 0; pointer-events: none; opacity: .8; }
+    .botanical svg { width: min(100%, 340px); overflow: visible; }
+    .leaf-line { fill: none; stroke: #a9b99d; stroke-width: 1.5; stroke-dasharray: 550; stroke-dashoffset: 550; animation: draw 6s ease-in-out infinite alternate; }
+    .leaf-vein { fill: none; stroke: rgba(220,230,212,.58); stroke-width: 1; }
+    .leaf-dot { fill: #bd7653; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+    .cta-band { padding: 75px 0; background: var(--cream); }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .cta-inner h2 { max-width: 600px; margin: 0; color: var(--forest); font: 500 clamp(31px,4vw,44px)/1.14 var(--serif); }
+    .footer { padding: 32px 0; background: #102e25; color: rgba(255,255,255,.65); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand { color: white; }
+    .footer .brand-mark { border-color: rgba(255,255,255,.6); }
+    .footer-note { font-size: 10px; }
+    .toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; max-width: 340px; padding: 15px 19px; border: 1px solid rgba(255,255,255,.16); background: var(--forest); color: white; box-shadow: 0 10px 35px rgba(16,46,37,.22); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-reveal { from { opacity: .4; transform: scale(1.06); } to { opacity: 1; transform: scale(1.025); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pulse { 50% { transform: scale(1.45); opacity: .65; } }
+    @media (max-width: 900px) {
+      .nav-links { gap: 20px; }
+      .hero { min-height: 610px; }
+      .discovery-layout { grid-template-columns: 245px minmax(0,1fr); gap: 20px; }
+      .filters { padding: 18px; }
+      .product-card { grid-template-columns: 155px minmax(0,1fr) 110px; }
+      .product-info { padding: 17px 14px; }
+      .purpose-grid { gap: 38px; }
+    }
+    @media (max-width: 680px) {
+      .wrap, .hero-inner { width: min(100% - 36px, 520px); }
+      .topbar { height: 66px; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 20px 24px; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; align-items: flex-start; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .nav-actions { gap: 14px; }
+      .nav-cta { display: none; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .hero { min-height: 590px; }
+      .hero-photo { background-position: 58% center; }
+      .hero-inner { padding: 75px 0 90px; }
+      .hero h1 { max-width: 510px; font-size: clamp(43px, 12vw, 59px); }
+      .hero-copy > p { max-width: 420px; font-size: 13px; }
+      .hero-stamp { right: 17px; bottom: 20px; width: 90px; height: 90px; }
+      .hero-stamp span { font-size: 8px; }
+      .hero-index { display: none; }
+      .strip-inner { align-items: flex-start; flex-direction: column; }
+      .origins { flex-wrap: wrap; gap: 10px 22px; }
+      .section-pad { padding: 74px 0; }
+      .section-heading { margin-bottom: 33px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 220px; padding: 23px; }
+      .step-visual { margin: 21px 0 14px; }
+      .discovery-head { align-items: flex-start; flex-direction: column; margin-bottom: 26px; }
+      .discovery-head > .button { width: 100%; }
+      .discovery-layout { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .filters-content { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .filters-title { margin-bottom: 0; }
+      .filter-group { padding: 14px 0; }
+      .filter-group:nth-child(odd) { padding-left: 0; }
+      .filter-group:nth-child(even) { padding-right: 0; }
+      .product-card { grid-template-columns: 110px minmax(0,1fr); }
+      .product-image { min-height: 150px; grid-row: span 2; }
+      .product-origin-tag { left: 6px; bottom: 6px; padding: 5px; font-size: 8px; }
+      .product-info { padding: 14px 12px 5px; }
+      .product-info h3 { font-size: 15px; }
+      .supplier { margin-bottom: 9px; }
+      .product-side { flex-direction: row; align-items: center; padding: 7px 12px 12px; text-align: left; }
+      .score { font-size: 17px; }
+      .score small { display: inline; margin-left: 4px; }
+      .price { font-size: 11px; }
+      .product-side { flex-wrap: wrap; gap: 8px; }
+      .product-side .price { display: block; font-size: 10px; }
+      .product-side .price small { font-size: 8px; }
+      .sample-button { min-height: 29px; }
+      .purpose { padding: 75px 0; }
+      .purpose-grid { grid-template-columns: 1fr; gap: 10px; }
+      .botanical { min-height: 235px; }
+      .botanical svg { width: 230px; }
+      .purpose-points { gap: 17px; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .support-band { padding: 26px 20px; }
+      .support-band-inner { align-items: flex-start; flex-direction: column; }
+      .compare-tray { flex-wrap: wrap; justify-content: center; }
+      .assistant-launcher { right: 14px; bottom: 14px; }
+      .assistant-panel { right: 14px; bottom: 72px; height: min(570px, calc(100dvh - 90px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="BEANFIND home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.7c4.3 0 7.3 2.8 7.3 7.1s-3 7.5-7.3 7.5S2.7 14.1 2.7 9.8 5.7 2.7 10 2.7Z" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 4.7c-4.1 2-6.2 6.1-6.4 10.1" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        BEANFIND
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#discover">Discover Beans</a><a href="#how">How It Works</a><a href="#purpose">Our Purpose</a>
+      </div>
+      <div class="nav-actions"><button class="login" id="login-button" type="button">Log In</button><a class="button nav-cta" href="#discover">Find your match <span class="arrow">↗</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo"></div><div id="vanta-net" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">A better way to source Indonesian coffee</div>
+          <h1 id="hero-title">Find the beans that fit your <em id="identity">coffee identity.</em></h1>
+          <p>Discover Indonesian green beans based on flavor preferences, roasting compatibility, origin, processing, budget, and supplier location.</p>
+          <div class="hero-actions"><a class="button button-light" href="#discover">Start Matching <span class="arrow">↘</span></a><div class="hero-note"><span>✳</span> From origin to your roastery</div></div>
+        </div>
+      </div>
+      <div class="hero-stamp"><span>Rooted in origin<br>made for your craft</span></div>
+      <div class="hero-index">INDONESIA · 00° 47′ S</div>
+    </section>
+
+    <div class="intro-strip"><div class="wrap strip-inner"><p>One archipelago. A world of character.</p><div class="origins"><span>GAYO</span><span>TORAJA</span><span>KINTAMANI</span><span>FLORES</span><span>PAPUA</span></div></div></div>
+
+    <section class="how section-pad" id="how">
+      <div class="wrap">
+        <div class="section-heading"><div class="eyebrow">A thoughtful way to find your coffee</div><h2>From your palate to the right partner.</h2><p>A simpler path through Indonesia's rich coffee landscape—built around what matters to your cup.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-top"><span>01 — DEFINE</span><span>YOUR PALATE</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="2.5" fill="#f3f0e6"/><circle cx="21" cy="16" r="2.5" fill="#f3f0e6"/><circle cx="15" cy="23" r="2.5" fill="#f3f0e6"/></svg></div><h3>DEFINE</h3><p>Set the taste, roast direction, origin, and budget that feel right for your coffee program.</p></article>
+          <article class="step"><div class="step-top"><span>02 — MATCH</span><span>YOUR CRITERIA</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="m20 20 6 6M10 14h8M14 10v8"/></svg></div><h3>MATCH</h3><p>Explore a considered shortlist, ranked by flavor fit, roasting compatibility, and more.</p></article>
+          <article class="step"><div class="step-top"><span>03 — CONNECT</span><span>YOUR SUPPLIER</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M5 26V13l11-7 11 7v13H5Z"/><path d="M12 26v-8h8v8M10 13h.1M16 13h.1M22 13h.1"/></svg></div><h3>CONNECT</h3><p>Compare trusted suppliers, see where they fulfill from, and ask for a sample.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="discovery section-pad" id="discover">
+      <div class="wrap">
+        <div class="discovery-head">
+          <div class="section-heading"><div class="eyebrow">Your next great coffee starts here</div><h2>Discover your green.</h2><p>Tell us what you are looking for. We'll bring the most promising Indonesian lots to the surface.</p></div>
+          <button class="button" id="match-button">Find my matches <span class="arrow">↗</span></button>
+        </div>
+        <div class="discovery-layout">
+          <aside class="filters" aria-label="Green coffee filters">
+            <div class="filters-title"><h3>Refine your match</h3><button class="text-button" id="reset-button">Reset all</button></div>
+            <div class="filters-content">
+              <div class="filter-group"><span class="filter-label">Roast compatibility</span><span class="filter-hint">Your desired roast outcome, not a bean attribute.</span><div class="chips" data-filter="roast" data-mode="single"><button class="chip" aria-pressed="false">Low</button><button class="chip" aria-pressed="false">Medium Low</button><button class="chip" aria-pressed="true">Medium</button><button class="chip" aria-pressed="false">Medium Dark</button><button class="chip" aria-pressed="false">Dark</button></div></div>
+              <div class="filter-group"><span class="filter-label">Taste profile</span><div class="chips" data-filter="taste"><button class="chip" aria-pressed="false">Sweet</button><button class="chip" aria-pressed="false">Acidity</button><button class="chip" aria-pressed="false">Bitter</button><button class="chip" aria-pressed="false">Full Body</button><button class="chip" aria-pressed="false">Balanced</button></div><div class="custom-row"><label class="sr-only" for="custom-taste">Add a custom taste</label><input id="custom-taste" placeholder="Add a taste…"><button data-add="taste" aria-label="Add custom taste">+</button></div><div class="chips custom-chips" data-custom="taste"></div></div>
+              <div class="filter-group"><span class="filter-label">Flavor notes</span><div class="chips" data-filter="flavor"><button class="chip" aria-pressed="false">Blueberry</button><button class="chip" aria-pressed="false">Strawberry</button><button class="chip" aria-pressed="false">Chocolate</button><button class="chip" aria-pressed="false">Caramel</button><button class="chip" aria-pressed="false">Citrus</button><button class="chip" aria-pressed="false">Floral</button><button class="chip" aria-pressed="false">Nutty</button><button class="chip" aria-pressed="false">Vanilla</button><button class="chip" aria-pressed="false">Tropical Fruit</button><button class="chip" aria-pressed="false">Tea-like</button></div><div class="custom-row"><label class="sr-only" for="custom-flavor">Add a custom flavor note</label><input id="custom-flavor" placeholder="Add a flavor…"><button data-add="flavor" aria-label="Add custom flavor note">+</button></div><div class="chips custom-chips" data-custom="flavor"></div></div>
+              <div class="filter-group"><label class="filter-label" for="origin-select">Coffee origin</label><select class="select" id="origin-select"><option value="">All Indonesian origins</option><option>Gayo</option><option>Toraja</option><option>Kintamani</option><option>Flores</option><option>Java</option><option>Papua</option><option>Other</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="process-select">Processing method</label><select class="select" id="process-select"><option value="">All methods</option><option>Washed</option><option>Full Washed</option><option>Semi Washed</option><option>Natural</option><option>Wine</option><option>Honey</option><option>Anaerobic</option><option>Wet Hulled</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="variety-select">Coffee variety</label><select class="select" id="variety-select"><option value="">All varieties</option><option>Arabica</option><option>Robusta</option><option>Liberica</option><option>Excelsa</option></select></div>
+              <div class="filter-group"><span class="filter-label">Budget / kg (IDR)</span><div class="budget-row"><label class="budget-field"><span>Minimum</span><input class="budget-input" id="budget-min" type="number" min="0" step="10000" placeholder="Rp. 0"></label><label class="budget-field"><span>Maximum</span><input class="budget-input" id="budget-max" type="number" min="0" step="10000" placeholder="No limit"></label></div></div>
+              <div class="filter-group"><label class="filter-label" for="city-select">Supplier fulfillment location</label><span class="filter-hint">Supplier warehouse—not the coffee's growing origin.</span><select class="select" id="city-select"><option value="">All Indonesia</option><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Denpasar</option><option>Medan</option><option>Makassar</option><option>Yogyakarta</option><option>Use my location</option></select><div style="height:9px"></div><label class="filter-label" for="distance-select">Maximum distance</label><select class="select" id="distance-select"><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option><option value="all" selected>All Indonesia</option></select></div>
+            </div>
+          </aside>
+          <div class="results">
+            <div class="results-top"><div class="results-count" id="results-count" aria-live="polite"></div><label class="sort-label">Sort by <select id="sort-select"><option value="match">Best match</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
+            <div class="products" id="products"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="purpose" id="purpose">
+      <div class="wrap purpose-grid">
+        <div><div class="eyebrow">Our purpose</div><h2>Good coffee begins with a <em>closer connection.</em></h2><p class="purpose-copy">Indonesia's coffee is as varied as its islands. BEANFIND makes that diversity easier to navigate—helping coffee shops find the right green beans and helping local suppliers reach the people who will bring each lot to life.</p><p class="purpose-copy">Less guesswork between harvest and roastery. More meaningful relationships, one thoughtful match at a time.</p><div class="purpose-points"><div class="purpose-point"><strong>Origin-led</strong><span>Rooted in Indonesia</span></div><div class="purpose-point"><strong>Buyer-focused</strong><span>Built around your cup</span></div><div class="purpose-point"><strong>People-first</strong><span>Closer supplier ties</span></div></div></div>
+        <div class="botanical" aria-label="Animated botanical coffee branch illustration">
+          <svg viewBox="0 0 360 360" role="img" aria-hidden="true">
+            <path class="leaf-line" d="M177 332C166 269 180 215 174 163c-4-37-23-73-67-116"/>
+            <path class="leaf-line" d="M174 208C128 194 83 202 48 231c32 24 74 28 126-1"/>
+            <path class="leaf-line" d="M176 168c40-10 73-36 88-76-40-4-76 21-88 76"/>
+            <path class="leaf-line" d="M165 133c-34-5-65-26-78-58 35-5 65 15 78 58"/>
+            <path class="leaf-line" d="M181 257c44-4 82 12 111 42-35 20-81 9-111-42"/>
+            <path class="leaf-vein" d="M174 208c-28-3-71 5-111 23m111-63c35-13 67-36 86-69m-95 34c-16-26-43-46-75-55m91 179c34 0 77 19 110 42"/>
+            <ellipse class="leaf-dot" cx="105" cy="114" rx="8" ry="12"/><ellipse class="leaf-dot" cx="254" cy="105" rx="8" ry="12" style="animation-delay:.7s"/><ellipse class="leaf-dot" cx="119" cy="218" rx="8" ry="12" style="animation-delay:1.3s"/><ellipse class="leaf-dot" cx="251" cy="280" rx="8" ry="12" style="animation-delay:1.9s"/>
+            <circle cx="174" cy="161" r="4" fill="#bd7653"/><circle cx="176" cy="207" r="4" fill="#bd7653"/>
+          </svg>
+          <div class="lottie-orbit" id="purpose-lottie" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band"><div class="wrap cta-inner"><h2>Find the green coffee that feels like yours.</h2><a class="button" href="#discover">Start matching <span class="arrow">↗</span></a></div></section>
+    <section class="wrap support-band" id="support">
+      <div class="support-band-inner">
+        <div><div class="eyebrow" style="color:#c8d6bf">Need a hand sourcing?</div><h2>Talk to BEANFIND support.</h2><p>Questions about a bean, supplier, or sample? We’re here to help.</p></div>
+        <div class="support-actions"><a href="https://wa.me/62811243765" target="_blank" rel="noopener">WhatsApp +62-811-243-765 ↗</a><a href="tel:+62811243765">Call support</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span> BEANFIND</a><span class="footer-note">A considered connection between Indonesian origins and your coffee identity.</span><span class="footer-note">© <span id="current-year"></span> BEANFIND</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="compare-tray" id="compare-tray" hidden>
+    <span id="compare-count">0 beans selected</span>
+    <button id="compare-selected" type="button" disabled>Compare beans</button>
+    <button id="clear-compare" type="button">Clear</button>
+  </div>
+  <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
+    <div class="compare-dialog-head"><div><div class="eyebrow">Side-by-side comparison</div><h2 id="compare-title">Compare your shortlist.</h2></div><button class="compare-close" id="close-compare" type="button" aria-label="Close comparison">×</button></div>
+    <div class="compare-table-wrap" id="compare-table-wrap"></div>
+  </dialog>
+  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog"><span class="assistant-dot" aria-hidden="true"></span> Ask BEANFIND AI</button>
+  <dialog class="assistant-panel" id="assistant-dialog" aria-labelledby="assistant-title">
+    <div class="assistant-head">
+      <div class="assistant-head-title"><span class="assistant-avatar" aria-hidden="true">✳</span><div><h2 id="assistant-title">Your coffee sourcing companion</h2><div class="assistant-mode" id="assistant-mode">Demo assistant · sample catalog guidance</div></div></div>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Close assistant">×</button>
+    </div>
+    <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+      <div class="chat-message chat-assistant">Not sure which bean fits? Tell me about the cup you want, what you brew, or what you'd like to understand. I can suggest beans from this catalog and explain your options.</div>
+    </div>
+    <div class="assistant-suggestions" id="assistant-suggestions" aria-label="Example questions">
+      <button type="button">Sweet and chocolatey for espresso</button>
+      <button type="button">Washed or natural processing?</button>
+      <button type="button">Recommend a balanced bean</button>
+    </div>
+    <form class="assistant-form" id="assistant-form">
+      <label class="sr-only" for="assistant-input">Ask about coffee or bean recommendations</label>
+      <input id="assistant-input" name="message" maxlength="500" placeholder="Ask about coffee or sourcing…" autocomplete="off" required>
+      <button id="assistant-send" type="submit" aria-label="Send message">↗</button>
+    </form>
+    <p class="assistant-note" id="assistant-note">Demo mode: responses use local catalog guidance, not a live AI model. Don't share sensitive information. Never put API keys in this page.</p>
+  </dialog>
+
+  <script>
+    (() => {
+      const products = [
+        { id: 1, name: "Gayo Atu Lintang", origin: "Gayo", region: "Atu Lintang, Aceh", process: "Washed", variety: "Arabica", roast: ["Medium", "Medium Dark"], taste: ["Sweet", "Balanced", "Full Body"], flavor: ["Chocolate", "Caramel", "Nutty"], price: 142000, supplier: "Dataran Coffee Collective", city: "Medan", distance: 0, image: "photo-1445116572660-236099ec97a0", stock: "200 kg available", stockKg: 200, altitude: "1,300–1,600 masl", scoreNote: "A balanced, cocoa-led cup with gentle sweetness and a rounded body." },
+        { id: 2, name: "Kintamani Moonrise", origin: "Kintamani", region: "Kintamani, Bali", process: "Natural", variety: "Arabica", roast: ["Low", "Medium Low", "Medium"], taste: ["Sweet", "Acidity", "Balanced"], flavor: ["Blueberry", "Citrus", "Tropical Fruit"], price: 198000, supplier: "Bali Highlands Co.", city: "Denpasar", distance: 0, image: "photo-1501339847302-ac426a4a7cbb", stock: "120 kg available", stockKg: 120, altitude: "1,200–1,500 masl", scoreNote: "Juicy tropical fruit and bright citrus meet a clean, sweet finish." },
+        { id: 3, name: "Toraja Sapan Reserve", origin: "Toraja", region: "Sapan, Sulawesi", process: "Wet Hulled", variety: "Arabica", roast: ["Medium", "Medium Dark", "Dark"], taste: ["Full Body", "Sweet", "Bitter"], flavor: ["Chocolate", "Spice", "Nutty"], price: 176000, supplier: "Sulawesi Origin Works", city: "Makassar", distance: 0, image: "photo-1511537190424-bbbab87ac5eb", stock: "350 kg available", stockKg: 350, altitude: "1,400–1,800 masl", scoreNote: "A structured, full-bodied lot with cocoa, spice, and earthy sweetness." },
+        { id: 4, name: "Flores Bajawa Honey", origin: "Flores", region: "Bajawa, East Nusa Tenggara", process: "Honey", variety: "Arabica", roast: ["Low", "Medium Low", "Medium"], taste: ["Sweet", "Acidity"], flavor: ["Caramel", "Strawberry", "Floral"], price: 185000, supplier: "Nusa Bean Traders", city: "Surabaya", distance: 0, image: "photo-1495474472287-4d71bcdd2085", stock: "85 kg available", stockKg: 85, altitude: "1,200–1,600 masl", scoreNote: "Soft acidity, honey-like sweetness, and a delicate floral aroma." },
+        { id: 5, name: "Java Ijen Estate", origin: "Java", region: "Ijen, East Java", process: "Full Washed", variety: "Arabica", roast: ["Medium Low", "Medium", "Medium Dark"], taste: ["Balanced", "Sweet", "Acidity"], flavor: ["Tea-like", "Citrus", "Vanilla"], price: 164000, supplier: "Archipelago Green Co.", city: "Bandung", distance: 0, image: "photo-1442512595331-e89e73853f31", stock: "240 kg available", stockKg: 240, altitude: "1,400–1,700 masl", scoreNote: "A clean, balanced profile with citrus brightness and a tea-like finish." },
+        { id: 6, name: "Papua Wamena Lot 08", origin: "Papua", region: "Wamena, Papua", process: "Semi Washed", variety: "Arabica", roast: ["Medium", "Medium Dark"], taste: ["Full Body", "Balanced"], flavor: ["Chocolate", "Vanilla", "Nutty"], price: 228000, supplier: "Eastern Isles Coffee", city: "Jakarta", distance: 0, image: "photo-1498804103079-a6351b050096", stock: "60 kg available", stockKg: 60, altitude: "1,500–1,700 masl", scoreNote: "A smooth, rounded cup with cocoa, vanilla, and toasted-nut notes." },
+        { id: 7, name: "Lintong Robusta Select", origin: "Gayo", region: "Lintong, North Sumatra", process: "Natural", variety: "Robusta", roast: ["Medium Dark", "Dark"], taste: ["Bitter", "Full Body"], flavor: ["Chocolate", "Nutty"], price: 96000, supplier: "Dataran Coffee Collective", city: "Medan", distance: 0, image: "photo-1511920170033-f8396924c348", stock: "500 kg available", stockKg: 500, altitude: "900–1,200 masl", scoreNote: "A bold, full-bodied profile with cocoa bitterness and a nutty finish." },
+        { id: 8, name: "Kalimantan Liberica", origin: "Other", region: "Kalimantan, Indonesia", process: "Anaerobic", variety: "Liberica", roast: ["Medium", "Medium Dark"], taste: ["Sweet", "Full Body"], flavor: ["Tropical Fruit", "Floral"], price: 265000, supplier: "Archipelago Green Co.", city: "Yogyakarta", distance: 0, image: "photo-1497515114629-f71d768fd07c", stock: "45 kg available", stockKg: 45, altitude: "100–500 masl", scoreNote: "Distinctive tropical-fruit character, floral aromatics, and a rich body." }
+      ];
+      const cityCoordinates = {
+        Jakarta: [-6.2088, 106.8456], Bandung: [-6.9175, 107.6191], Surabaya: [-7.2575, 112.7521],
+        Denpasar: [-8.6705, 115.2126], Medan: [3.5952, 98.6722], Makassar: [-5.1477, 119.4327],
+        Yogyakarta: [-7.7956, 110.3695]
+      };
+      const state = { taste: [], flavor: [], roast: ["Medium"], city: "", maxDistance: "all", userCoordinates: null };
+      const compareIds = new Set();
+      const byId = id => document.getElementById(id);
+      const formatRupiah = value => `Rp. ${new Intl.NumberFormat("id-ID").format(value)}`;
+      const escapeHtml = value => String(value ?? "—").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const haversine = (a, b) => {
+        const rad = n => n * Math.PI / 180;
+        const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+        const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+        return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+      };
+      const selected = type => [...document.querySelectorAll(`[data-filter="${type}"] .chip[aria-pressed="true"]`)].map(el => el.textContent.trim());
+      const customSelected = type => [...document.querySelectorAll(`[data-custom="${type}"] .chip`)].map(el => el.dataset.value);
+      const overlaps = (a, b) => a.some(item => b.some(other => item.toLowerCase() === other.toLowerCase()));
+      const scoreProduct = product => {
+        const taste = [...selected("taste"), ...customSelected("taste")];
+        const flavor = [...selected("flavor"), ...customSelected("flavor")];
+        const roast = selected("roast");
+        const origin = byId("origin-select").value;
+        const process = byId("process-select").value;
+        const minBudget = Number(byId("budget-min").value) || 0;
+        const maxBudget = Number(byId("budget-max").value) || Infinity;
+        const criteria = [];
+        if (flavor.length) criteria.push([30, overlaps(flavor, product.flavor) ? 1 : 0]);
+        if (taste.length) criteria.push([25, overlaps(taste, product.taste) ? 1 : 0]);
+        if (roast.length) criteria.push([15, overlaps(roast, product.roast) ? 1 : 0]);
+        if (origin) criteria.push([10, product.origin.toLowerCase() === origin.toLowerCase() ? 1 : 0]);
+        if (process) criteria.push([10, product.process.toLowerCase() === process.toLowerCase() ? 1 : 0]);
+        if (minBudget || maxBudget !== Infinity) {
+          let budgetFit = 1;
+          if (product.price < minBudget) budgetFit = Math.max(0, 1 - (minBudget - product.price) / Math.max(minBudget, 1));
+          if (product.price > maxBudget) budgetFit = Math.max(0, 1 - (product.price - maxBudget) / Math.max(maxBudget, 1));
+          criteria.push([10, budgetFit]);
+        }
+        const activeWeight = criteria.reduce((sum, item) => sum + item[0], 0);
+        const productScore = activeWeight ? criteria.reduce((sum, item) => sum + item[0] * item[1], 0) / activeWeight : 0.8;
+        let locationScore = 1, distance = null;
+        if (state.city && state.userCoordinates) {
+          distance = haversine(state.userCoordinates, cityCoordinates[product.city]);
+          locationScore = Math.max(0, 1 - distance / 500);
+        } else if (state.city) {
+          distance = haversine(cityCoordinates[state.city], cityCoordinates[product.city]);
+          locationScore = Math.max(0, 1 - distance / 500);
+        }
+        const finalScore = (productScore * .85 + locationScore * .15) * 100;
+        return { productScore, locationScore, finalScore, distance };
+      };
+      const getCandidates = () => {
+        const origin = byId("origin-select").value;
+        const process = byId("process-select").value;
+        const variety = byId("variety-select").value;
+        const min = Number(byId("budget-min").value) || 0;
+        const max = Number(byId("budget-max").value) || Infinity;
+        const distanceLimit = state.maxDistance === "all" ? Infinity : Number(state.maxDistance);
+        return products.filter(product => {
+          if (origin && product.origin !== origin) return false;
+          if (process && product.process !== process) return false;
+          if (variety && product.variety !== variety) return false;
+          if (product.price < min || product.price > max) return false;
+          if (state.city) {
+            const coords = state.userCoordinates || cityCoordinates[state.city];
+            if (haversine(coords, cityCoordinates[product.city]) > distanceLimit) return false;
+          }
+          return true;
+        }).map(product => ({ product, score: scoreProduct(product) }));
+      };
+      const detailHref = (product, score) => {
+        const bean = {
+          ...product,
+          image: `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=1200&q=85`,
+          scoreNote: product.scoreNote,
+          matchScore: Math.round(score.finalScore),
+          productScore: Math.round(score.productScore * 100),
+          locationScore: Math.round(score.locationScore * 100),
+          distance: score.distance === null ? null : Math.round(score.distance)
+        };
+        return `bean-detail.html?bean=${encodeURIComponent(JSON.stringify(bean))}`;
+      };
+      const renderCompareTray = () => {
+        const count = compareIds.size;
+        byId("compare-tray").hidden = count === 0;
+        byId("compare-count").textContent = `${count} bean${count === 1 ? "" : "s"} selected`;
+        byId("compare-selected").disabled = count < 2;
+      };
+      const openComparison = () => {
+        const chosen = [...compareIds].map(id => products.find(product => product.id === id)).filter(Boolean);
+        const fields = [
+          ["Match score", product => `${Math.round(scoreProduct(product).finalScore)}%`],
+          ["Coffee origin", product => `${product.origin} · ${product.region}`],
+          ["Variety", product => product.variety],
+          ["Processing", product => product.process],
+          ["Roast compatibility", product => product.roast.join(", ")],
+          ["Taste profile", product => product.taste.join(", ")],
+          ["Flavor notes", product => product.flavor.join(", ")],
+          ["Supplier", product => product.supplier],
+          ["Fulfillment location", product => product.city],
+          ["Price / kg", product => formatRupiah(product.price)],
+          ["Available stock", product => `${product.stockKg} kg`]
+        ];
+        byId("compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>Criteria</th>${chosen.map(product => `<th>${escapeHtml(product.name)}</th>`).join("")}</tr></thead><tbody>${fields.map(([label, value]) => `<tr><td>${escapeHtml(label)}</td>${chosen.map(product => `<td>${escapeHtml(value(product))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        byId("compare-dialog").showModal();
+      };
+      const showToast = message => {
+        const toast = byId("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 3200);
+      };
+      const getAssistantIntent = message => {
+        const text = message.toLowerCase();
+        const findTerms = (terms, aliases) => terms.filter(term => aliases[term].some(alias => text.includes(alias)));
+        const tasteTerms = findTerms(["Sweet", "Acidity", "Bitter", "Full Body", "Balanced"], {
+          Sweet: ["sweet", "sweetness", "mellow"], Acidity: ["acidity", "acidic", "bright", "brightness"],
+          Bitter: ["bitter", "bitterness"], "Full Body": ["full body", "full-bodied", "heavy body", "body"],
+          Balanced: ["balanced", "balance", "well-rounded"]
+        });
+        const flavorTerms = findTerms(["Blueberry", "Strawberry", "Chocolate", "Caramel", "Citrus", "Floral", "Nutty", "Vanilla", "Tropical Fruit", "Tea-like"], {
+          Blueberry: ["blueberry", "berry"], Strawberry: ["strawberry"], Chocolate: ["chocolate", "cocoa", "cacao"],
+          Caramel: ["caramel", "toffee"], Citrus: ["citrus", "orange", "lemon"], Floral: ["floral", "florals", "jasmine"],
+          Nutty: ["nutty", "nut"], Vanilla: ["vanilla"], "Tropical Fruit": ["tropical fruit", "tropical", "fruity", "fruit-forward"],
+          "Tea-like": ["tea-like", "tea like", "tea"]
+        });
+        const processTerms = ["Full Washed", "Semi Washed", "Wet Hulled", "Washed", "Natural", "Wine", "Honey", "Anaerobic"].filter(method => text.includes(method.toLowerCase()));
+        const roastTerms = ["Medium Dark", "Medium Low", "Dark", "Low", "Medium"].filter(profile => text.includes(profile.toLowerCase()));
+        const varietyTerms = ["Arabica", "Robusta", "Liberica", "Excelsa"].filter(variety => text.includes(variety.toLowerCase()));
+        const originTerms = [...new Set(products.flatMap(product => [product.origin, product.region.split(",")[0]]))]
+          .filter(origin => origin.length > 3 && text.includes(origin.toLowerCase()));
+        if (text.includes("espresso") && !roastTerms.length) roastTerms.push("Medium Dark");
+        return { tasteTerms, flavorTerms, processTerms, roastTerms, varietyTerms, originTerms };
+      };
+      const getAssistantRecommendations = (message, candidates) => {
+        const intent = getAssistantIntent(message);
+        const criteria = [
+          [30, intent.flavorTerms, product => product.flavor],
+          [25, intent.tasteTerms, product => product.taste],
+          [15, intent.roastTerms, product => product.roast],
+          [10, intent.originTerms, product => [product.origin, product.region]],
+          [10, intent.processTerms, product => [product.process]],
+          [10, intent.varietyTerms, product => [product.variety]]
+        ].filter(([, terms]) => terms.length);
+        const ranked = candidates.map(({ product, score }) => {
+          const weight = criteria.reduce((sum, item) => sum + item[0], 0);
+          const intentFit = weight ? criteria.reduce((sum, [criterionWeight, terms, getValues]) => sum + criterionWeight * (overlaps(terms, getValues(product)) ? 1 : 0), 0) / weight * 100 : score.finalScore;
+          const fit = criteria.length ? score.finalScore * .4 + intentFit * .6 : score.finalScore;
+          return { product, score, fit, intent, criteria };
+        }).sort((a, b) => b.fit - a.fit).slice(0, 3);
+        return { ranked, intent, hasIntent: criteria.length > 0 };
+      };
+      const getLocalConsultation = (message, candidates) => {
+        const { ranked, intent, hasIntent } = getAssistantRecommendations(message, candidates);
+        if (!ranked.length) {
+          return { reply: "I couldn't find beans within your current filters. Try widening the budget, location, or origin, and I can look again.", recommendations: [] };
+        }
+        const processQuestion = /washed|natural|honey|wet hulled|anaerobic/i.test(message);
+        let opening;
+        if (processQuestion && /washed/i.test(message) && /natural/i.test(message)) {
+          opening = "Washed coffees have the fruit removed before drying, which often brings a cleaner, clearer cup. Natural coffees dry with the fruit around the seed, which can bring more fruit-forward character and body. These are tendencies, not guarantees—the lot and its producer matter.";
+        } else if (processQuestion && /honey/i.test(message)) {
+          opening = "Honey processing leaves some of the fruit mucilage on the seed during drying. It can contribute sweetness and fruit character, but the result varies by producer, drying, and lot. I can compare honey-processed beans in the catalog below.";
+        } else if (processQuestion && /wet hulled/i.test(message)) {
+          opening = "Wet hulling (giling basah) is a processing method associated with many Indonesian coffees. It can contribute a fuller, earthier profile, though the cup depends on the specific lot and producer. Here are some catalog options to explore.";
+        } else if (hasIntent) {
+          const preferences = [...intent.tasteTerms, ...intent.flavorTerms, ...intent.roastTerms, ...intent.originTerms, ...intent.processTerms, ...intent.varietyTerms];
+          opening = `Based on the preferences I picked up (${preferences.join(", ")}), these are the closest options in the current catalog.`;
+        } else {
+          opening = "Here are a few well-matched options from the current catalog. Share a taste, flavor note, brew style, or budget and I can narrow the shortlist.";
+        }
+        const recommendations = ranked.map(({ product, score, fit, intent: signals }) => {
+          const reasons = [
+            ...product.flavor.filter(value => signals.flavorTerms.includes(value)),
+            ...product.taste.filter(value => signals.tasteTerms.includes(value)),
+            ...[product.process].filter(value => signals.processTerms.includes(value)),
+            ...[product.variety].filter(value => signals.varietyTerms.includes(value))
+          ];
+          const reason = [...new Set(reasons)];
+          return { product, score, fit, reason: reason.length ? `Fits: ${reason.join(", ")}` : `${product.origin} · ${product.process}` };
+        });
+        return { reply: opening, recommendations };
+      };
+      const appendChatMessage = (text, role, recommendations) => {
+        const message = document.createElement("div");
+        message.className = `chat-message chat-${role}`;
+        message.textContent = text;
+        if (recommendations && recommendations.length) {
+          const cards = document.createElement("div");
+          cards.className = "chat-recommendations";
+          recommendations.forEach(({ product, score, fit, reason }) => {
+            const link = document.createElement("a");
+            link.className = "chat-recommendation";
+            link.href = detailHref(product, { ...score, finalScore: fit });
+            const label = document.createElement("strong");
+            label.textContent = product.name;
+            const details = document.createElement("span");
+            details.textContent = `${Math.round(fit)}% · ${reason}`;
+            link.append(label, details);
+            cards.append(link);
+          });
+          message.append(cards);
+        }
+        byId("assistant-messages").append(message);
+        byId("assistant-messages").scrollTop = byId("assistant-messages").scrollHeight;
+        return message;
+      };
+      const getAssistantContext = () => ({
+        preferences: {
+          taste: [...selected("taste"), ...customSelected("taste")],
+          flavor: [...selected("flavor"), ...customSelected("flavor")],
+          roastCompatibility: selected("roast"),
+          origin: byId("origin-select").value,
+          processing: byId("process-select").value,
+          variety: byId("variety-select").value,
+          budgetIdrPerKg: { minimum: Number(byId("budget-min").value) || 0, maximum: byId("budget-max").value ? Number(byId("budget-max").value) : null },
+          supplierCity: state.city || "All Indonesia",
+          maximumDistanceKm: state.maxDistance
+        },
+        candidates: getCandidates().slice(0, 8).map(({ product, score }) => ({
+          name: product.name, origin: product.origin, region: product.region, variety: product.variety,
+          processing: product.process, roastCompatibility: product.roast, taste: product.taste,
+          flavor: product.flavor, priceIdrPerKg: product.price, supplier: product.supplier,
+          fulfillmentCity: product.city, stock: product.stock, matchScore: Math.round(score.finalScore)
+        }))
+      });
+      const render = () => {
+        const matching = getCandidates();
+        const sort = byId("sort-select").value;
+        matching.sort((a, b) => sort === "price-low" ? a.product.price - b.product.price : sort === "price-high" ? b.product.price - a.product.price : b.score.finalScore - a.score.finalScore);
+        byId("results-count").innerHTML = `<strong>${matching.length} green ${matching.length === 1 ? "coffee" : "coffees"}</strong> to explore`;
+        const container = byId("products");
+        if (!matching.length) {
+          container.innerHTML = '<div class="empty-state"><strong>No beans found just yet.</strong>Try widening your budget, distance, or origin filters.</div>';
+          renderCompareTray();
+          return;
+        }
+        container.innerHTML = matching.map(({ product, score }) => {
+          const href = detailHref(product, score);
+          const isCompared = compareIds.has(product.id);
+          return `
+          <article class="product-card">
+            <div class="product-image"><img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=600&q=75" alt="${product.origin} green coffee sourcing" loading="lazy"><span class="product-origin-tag">${product.origin} · Indonesia</span></div>
+            <div class="product-info"><div class="product-meta"><span class="meta-tag">${product.variety}</span><span class="meta-tag">${product.process}</span></div><h3><a href="${href}">${product.name}</a></h3><p class="supplier">${product.supplier}</p><div class="flavors">${product.flavor.slice(0,3).map(note => `<span class="flavor">${note}</span>`).join("")}</div><p class="supplier-location">Fulfilled from ${product.city} · ${product.stock}</p></div>
+            <div class="product-side"><div class="score">${Math.round(score.finalScore)}%<small>match</small></div><div class="price">${formatRupiah(product.price)}<small>per kg · indicative</small></div><a class="sample-button" href="${href}">View details ↗</a><button class="sample-button compare-button" type="button" data-compare="${product.id}" aria-pressed="${isCompared}">${isCompared ? "Selected" : "Compare"}</button></div>
+          </article>`;
+        }).join("");
+        renderCompareTray();
+      };
+      document.querySelectorAll("[data-filter]").forEach(group => {
+        group.addEventListener("click", event => {
+          const button = event.target.closest(".chip");
+          if (!button) return;
+          if (group.dataset.mode === "single") {
+            group.querySelectorAll(".chip").forEach(chip => chip.setAttribute("aria-pressed", "false"));
+            button.setAttribute("aria-pressed", "true");
+          } else {
+            button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
+          }
+          render();
+        });
+      });
+      document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
+        const type = button.dataset.add;
+        const input = byId(`custom-${type}`);
+        const value = input.value.trim();
+        if (!value) return;
+        const customContainer = document.querySelector(`[data-custom="${type}"]`);
+        const exists = [...customContainer.querySelectorAll(".chip")].some(chip => chip.dataset.value.toLowerCase() === value.toLowerCase());
+        if (exists) { showToast("That custom preference is already added."); return; }
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip custom-chip";
+        chip.setAttribute("aria-pressed", "true");
+        chip.dataset.value = value;
+        const label = document.createElement("span");
+        label.textContent = value;
+        const remove = document.createElement("i");
+        remove.textContent = "×";
+        remove.setAttribute("aria-hidden", "true");
+        chip.append(label, remove);
+        chip.addEventListener("click", () => { chip.remove(); render(); });
+        customContainer.append(chip);
+        input.value = "";
+        render();
+      }));
+      document.querySelectorAll(".custom-row input").forEach(input => input.addEventListener("keydown", event => {
+        if (event.key === "Enter") { event.preventDefault(); input.nextElementSibling.click(); }
+      }));
+      ["origin-select", "process-select", "variety-select", "budget-min", "budget-max", "sort-select", "distance-select"].forEach(id => byId(id).addEventListener("change", () => {
+        if (id === "distance-select") state.maxDistance = byId(id).value;
+        render();
+      }));
+      byId("city-select").addEventListener("change", event => {
+        const city = event.target.value;
+        if (city === "Use my location") {
+          if (!navigator.geolocation) { event.target.value = state.city; showToast("Location is not available in this browser."); return; }
+          navigator.geolocation.getCurrentPosition(position => {
+            state.userCoordinates = [position.coords.latitude, position.coords.longitude];
+            state.city = "My location";
+            showToast("Using your current location for supplier distance.");
+            render();
+          }, () => { event.target.value = state.city; showToast("Location permission was not granted. Choose a city instead."); });
+          return;
+        }
+        state.userCoordinates = null;
+        state.city = city;
+        render();
+      });
+      byId("reset-button").addEventListener("click", () => {
+        document.querySelectorAll(".chip[aria-pressed='true']").forEach(chip => chip.setAttribute("aria-pressed", "false"));
+        document.querySelector('[data-filter="roast"] .chip:nth-child(3)').setAttribute("aria-pressed", "true");
+        document.querySelectorAll("[data-custom]").forEach(el => el.replaceChildren());
+        ["origin-select", "process-select", "variety-select", "budget-min", "budget-max"].forEach(id => byId(id).value = "");
+        byId("city-select").value = "";
+        byId("distance-select").value = "all";
+        state.taste = []; state.flavor = []; state.roast = ["Medium"]; state.city = ""; state.userCoordinates = null; state.maxDistance = "all";
+        render();
+      });
+      byId("match-button").addEventListener("click", () => {
+        render();
+        byId("products").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      byId("login-button").addEventListener("click", () => showToast("Account sign-in is not connected in this demo yet."));
+      byId("products").addEventListener("click", event => {
+        const button = event.target.closest("[data-compare]");
+        if (!button) return;
+        const id = Number(button.dataset.compare);
+        if (compareIds.has(id)) {
+          compareIds.delete(id);
+        } else if (compareIds.size >= 3) {
+          showToast("Compare up to 3 beans at a time.");
+          return;
+        } else {
+          compareIds.add(id);
+        }
+        render();
+      });
+      byId("compare-selected").addEventListener("click", openComparison);
+      byId("clear-compare").addEventListener("click", () => { compareIds.clear(); render(); });
+      byId("close-compare").addEventListener("click", () => byId("compare-dialog").close());
+      // Set BEANFIND_CONFIG.aiEndpoint before this script to connect a backend returning JSON with a "reply" string.
+      const aiConfig = window.BEANFIND_CONFIG || {};
+      const aiEndpoint = typeof aiConfig.aiEndpoint === "string" ? aiConfig.aiEndpoint.trim() : "";
+      const conversationHistory = [];
+      if (aiEndpoint) {
+        byId("assistant-mode").textContent = "Connected to your configured AI service";
+        byId("assistant-note").textContent = "Your question and selected preferences are sent to the configured BEANFIND backend. Avoid sharing sensitive information.";
+      }
+      byId("assistant-launcher").addEventListener("click", () => {
+        byId("assistant-dialog").show();
+        byId("assistant-input").focus();
+      });
+      byId("assistant-close").addEventListener("click", () => byId("assistant-dialog").close());
+      byId("assistant-suggestions").addEventListener("click", event => {
+        const suggestion = event.target.closest("button");
+        if (!suggestion) return;
+        byId("assistant-input").value = suggestion.textContent;
+        byId("assistant-input").focus();
+      });
+      byId("assistant-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const input = byId("assistant-input");
+        const message = input.value.trim();
+        if (!message) return;
+        appendChatMessage(message, "user");
+        input.value = "";
+        byId("assistant-send").disabled = true;
+        const loadingMessage = appendChatMessage(aiEndpoint ? "Checking your preferences…" : "Looking through the sample catalog…", "assistant");
+        const context = getAssistantContext();
+        const localConsultation = getLocalConsultation(message, getCandidates());
+        try {
+          let reply = localConsultation.reply;
+          if (aiEndpoint) {
+            const response = await fetch(aiEndpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message, history: conversationHistory.slice(-8), ...context })
+            });
+            if (!response.ok) throw new Error(`The AI service returned status ${response.status}.`);
+            const result = await response.json();
+            if (!result || typeof result.reply !== "string" || !result.reply.trim()) throw new Error("The AI service response did not include a reply.");
+            reply = result.reply.trim();
+          }
+          loadingMessage.remove();
+          appendChatMessage(reply, "assistant", localConsultation.recommendations);
+          conversationHistory.push({ role: "user", content: message }, { role: "assistant", content: reply });
+          if (conversationHistory.length > 12) conversationHistory.splice(0, conversationHistory.length - 12);
+        } catch (error) {
+          loadingMessage.remove();
+          const reason = error instanceof Error ? error.message : "The AI service could not be reached.";
+          appendChatMessage(`I couldn't get a response from the configured AI service. ${reason} Please try again, or use the local bean filters.`, "error");
+        } finally {
+          byId("assistant-send").disabled = false;
+          input.focus();
+        }
+      });
+      byId("menu-toggle").addEventListener("click", event => {
+        const open = byId("nav-links").classList.toggle("open");
+        event.currentTarget.setAttribute("aria-expanded", String(open));
+      });
+      document.querySelectorAll("#nav-links a").forEach(link => link.addEventListener("click", () => byId("nav-links").classList.remove("open")));
+      byId("current-year").textContent = String(new Date().getFullYear());
+      render();
+
+      const bootEffects = () => {
+        if (window.VANTA && window.THREE && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.VANTA.NET({ el: "#vanta-net", THREE: window.THREE, color: 0xa9b99d, backgroundColor: 0x173d32, points: 7, maxDistance: 19, spacing: 22, showDots: false, scale: 1, scaleMobile: .7 });
+        }
+        if (window.RoughNotation && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const annotation = window.RoughNotation.annotate(byId("identity"), { type: "underline", color: "#bd7653", strokeWidth: 2, padding: 2, animationDuration: 1000, iterations: 1 });
+          setTimeout(() => annotation.show(), 550);
+        }
+        if (window.lottie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.lottie.loadAnimation({
+            container: byId("purpose-lottie"),
+            renderer: "svg",
+            loop: true,
+            autoplay: true,
+            animationData: {
+              v: "5.7.4", fr: 30, ip: 0, op: 240, w: 360, h: 360, nm: "Coffee cherry orbit", ddd: 0, assets: [],
+              layers: [{
+                ddd: 0, ind: 1, ty: 4, nm: "Moving coffee cherry", sr: 1,
+                ks: {
+                  o: { a: 0, k: 100 }, r: { a: 0, k: 0 },
+                  p: { a: 1, k: [
+                    { i: { x: .833, y: .833 }, o: { x: .167, y: .167 }, t: 0, s: [174, 161, 0], e: [252, 105, 0] },
+                    { i: { x: .833, y: .833 }, o: { x: .167, y: .167 }, t: 60, s: [252, 105, 0], e: [119, 218, 0] },
+                    { i: { x: .833, y: .833 }, o: { x: .167, y: .167 }, t: 120, s: [119, 218, 0], e: [251, 280, 0] },
+                    { i: { x: .833, y: .833 }, o: { x: .167, y: .167 }, t: 180, s: [251, 280, 0], e: [174, 161, 0] }
+                  ] },
+                  a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] }
+                },
+                ao: 0,
+                shapes: [{ ty: "gr", it: [
+                  { d: 1, ty: "el", s: { a: 0, k: [10, 10] }, p: { a: 0, k: [0, 0] }, nm: "Cherry" },
+                  { ty: "fl", c: { a: 0, k: [.741, .463, .325, 1] }, o: { a: 0, k: 88 }, r: 1, nm: "Clay fill" },
+                  { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 }, sk: { a: 0, k: 0 }, sa: { a: 0, k: 0 }, nm: "Transform" }
+                ] }],
+                ip: 0, op: 240, st: 0, bm: 0
+              }]
+            }
+          });
+        }
+      };
+      window.addEventListener("load", bootEffects, { once: true });
+    })();
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</body>
+</html>

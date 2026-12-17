@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="Green coffee lot details and supplier contact information from BEANFIND.">
+  <title>Bean details | BEANFIND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #173d32;
+      --deep: #285747;
+      --cream: #f3f0e6;
+      --paper: #fbfaf5;
+      --clay: #bd7653;
+      --ink: #1e2923;
+      --muted: #68746d;
+      --line: #e1e4da;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --head: "Manrope", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    .nav { height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(24px, calc((100% - 1120px) / 2)); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--forest); font: 800 16px var(--head); letter-spacing: .13em; text-decoration: none; }
+    .brand-mark { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--forest); border-radius: 50%; font-size: 13px; }
+    .back-link { color: var(--forest); font: 700 11px var(--head); text-decoration: none; }
+    .back-link:hover { color: var(--clay); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 38px auto 70px; }
+    .crumb { margin: 0 0 22px; color: var(--muted); font: 700 9px var(--head); letter-spacing: .14em; }
+    .layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 48px; align-items: start; }
+    .photo { position: sticky; top: 24px; min-height: 530px; overflow: hidden; background: #e5e7db; }
+    .photo img { width: 100%; height: 100%; min-height: 530px; display: block; object-fit: cover; }
+    .photo-note { position: absolute; left: 16px; bottom: 16px; padding: 9px 11px; background: rgba(251,250,245,.94); color: var(--forest); font: 700 9px var(--head); letter-spacing: .08em; text-transform: uppercase; }
+    .kicker { color: var(--clay); font: 700 10px var(--head); letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 10px 0; color: var(--forest); font: 500 clamp(38px,5vw,58px)/1.08 var(--serif); letter-spacing: -.035em; }
+    .supplier { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .match { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 8px 10px; background: #edf1e9; color: var(--forest); font: 700 10px var(--head); }
+    .price { margin: 20px 0; color: var(--forest); font: 700 26px var(--head); }
+    .price small { color: var(--muted); font: 400 11px var(--sans); }
+    .description { color: #536058; font-size: 13px; line-height: 1.85; }
+    .section { padding: 17px 0; border-top: 1px solid var(--line); }
+    .section h2 { margin: 0 0 11px; color: var(--muted); font: 700 10px var(--head); letter-spacing: .12em; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px; color: #526057; font-size: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .datum { min-height: 64px; padding: 12px; background: #f0efe7; }
+    .datum span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; }
+    .datum strong { color: var(--ink); font: 700 11px/1.5 var(--head); }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .button { min-height: 46px; display: inline-flex; flex: 1 1 180px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--forest); background: var(--forest); color: white; font: 700 10px var(--head); text-decoration: none; transition: .2s; }
+    .button:hover { background: var(--deep); transform: translateY(-2px); }
+    .button-outline { background: transparent; color: var(--forest); }
+    .button-outline:hover { color: white; }
+    .note { margin: 17px 0 0; color: #7d8780; font-size: 10px; line-height: 1.7; }
+    .support { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 52px; padding: 25px 28px; background: var(--forest); color: white; }
+    .support strong { font: 600 18px var(--serif); }
+    .support p { margin: 6px 0 0; color: rgba(255,255,255,.7); font-size: 11px; }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .support-actions a { display: inline-flex; min-height: 39px; align-items: center; padding: 0 12px; border: 1px solid rgba(255,255,255,.55); color: white; font: 700 9px var(--head); text-decoration: none; }
+    .support-actions a:first-child { border-color: var(--paper); background: var(--paper); color: var(--forest); }
+    .error { padding: 48px; border: 1px solid var(--line); background: white; color: var(--muted); text-align: center; }
+    .error h1 { font-size: 34px; }
+    .footer { padding: 24px; color: #8d9990; font-size: 10px; text-align: center; }
+    @media (max-width: 760px) {
+      .nav { height: 66px; padding: 0 18px; }
+      .wrap { width: min(100% - 36px, 540px); margin-top: 26px; }
+      .layout { grid-template-columns: 1fr; gap: 25px; }
+      .photo { position: static; min-height: 300px; }
+      .photo img { min-height: 300px; max-height: 430px; }
+      .support { align-items: flex-start; flex-direction: column; padding: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> BEANFIND</a>
+    <a class="back-link" href="index.html#discover">← Back to discovery</a>
+  </header>
+  <main class="wrap">
+    <p class="crumb">DISCOVERY / BEAN DETAILS</p>
+    <div id="content" aria-live="polite"></div>
+    <section class="support">
+      <div><strong>Need help choosing this bean?</strong><p>Customer support · +62-811-243-765</p></div>
+      <div class="support-actions"><a id="support-whatsapp" href="https://wa.me/62811243765" target="_blank" rel="noopener">WhatsApp support ↗</a><a href="tel:+62811243765">Call support</a></div>
+    </section>
+  </main>
+  <footer class="footer">BEANFIND · Indonesian green coffee discovery and sourcing</footer>
+  <script>
+    (() => {
+      const content = document.getElementById("content");
+      const escapeHtml = value => String(value ?? "—").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const money = value => `Rp. ${new Intl.NumberFormat("id-ID").format(Number(value) || 0)}`;
+      const asList = value => Array.isArray(value) ? value : [];
+      let bean;
+      try {
+        const payload = new URLSearchParams(window.location.search).get("bean");
+        bean = payload ? JSON.parse(payload) : null;
+      } catch {
+        bean = null;
+      }
+      if (!bean || typeof bean !== "object" || !bean.name) {
+        content.innerHTML = '<div class="error"><h1>Bean details unavailable.</h1><p>Return to discovery and select a bean to view its profile.</p><a class="button button-outline" href="index.html#discover">Back to discovery</a></div>';
+      } else {
+        const message = `Hello BEANFIND, I am interested in ${bean.name} from ${bean.supplier}. Please share availability and purchasing details.`;
+        const whatsapp = `https://wa.me/62811243765?text=${encodeURIComponent(message)}`;
+        const image = typeof bean.image === "string" && bean.image.startsWith("https://images.unsplash.com/") ? bean.image : "";
+        document.getElementById("support-whatsapp").href = whatsapp;
+        const scoreLabel = Number.isFinite(Number(bean.matchScore)) ? `${Number(bean.matchScore)}% match` : "Selected bean";
+        const notes = asList(bean.flavor);
+        const taste = asList(bean.taste);
+        const roast = asList(bean.roast);
+        content.innerHTML = `
+          <div class="layout">
+            <div class="photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(bean.name)} green coffee" fetchpriority="high"><span class="photo-note">${escapeHtml(bean.origin)} · Indonesia</span></div>
+            <article>
+              <div class="kicker">${escapeHtml(bean.variety)} · ${escapeHtml(bean.origin)}</div>
+              <h1>${escapeHtml(bean.name)}</h1>
+              <p class="supplier">Supplied by ${escapeHtml(bean.supplier)} · fulfills from ${escapeHtml(bean.city)}</p>
+              <div class="match">${escapeHtml(scoreLabel)}${Number.isFinite(Number(bean.productScore)) ? ` · ${Number(bean.productScore)}% product fit` : ""}</div>
+              <div class="price">${money(bean.price)} <small>/ kg · indicative</small></div>
+              <p class="description">${escapeHtml(bean.scoreNote || "Explore the profile and contact BEANFIND support for current lot availability.")}</p>
+              <section class="section"><h2>Flavor notes</h2><div class="chips">${notes.map(note => `<span class="chip">${escapeHtml(note)}</span>`).join("") || '<span class="chip">Not specified</span>'}</div></section>
+              <section class="section"><h2>Taste profile</h2><div class="chips">${taste.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join("") || '<span class="chip">Not specified</span>'}</div></section>
+              <section class="section">
+                <h2>Bean specifications</h2>
+                <div class="grid">
+                  <div class="datum"><span>Origin / region</span><strong>${escapeHtml(bean.origin)} · ${escapeHtml(bean.region)}</strong></div>
+                  <div class="datum"><span>Variety</span><strong>${escapeHtml(bean.variety)}</strong></div>
+                  <div class="datum"><span>Processing</span><strong>${escapeHtml(bean.process)}</strong></div>
+                  <div class="datum"><span>Altitude</span><strong>${escapeHtml(bean.altitude)}</strong></div>
+                  <div class="datum"><span>Roast compatibility</span><strong>${escapeHtml(roast.join(", ") || "Not specified")}</strong></div>
+                  <div class="datum"><span>Available stock</span><strong>${escapeHtml(bean.stock || `${bean.stockKg || "—"} kg`)}</strong></div>
+                  <div class="datum"><span>Supplier warehouse</span><strong>${escapeHtml(bean.city)}</strong></div>
+                  <div class="datum"><span>Distance from your shop</span><strong>${bean.distance === null || bean.distance === undefined ? "All Indonesia" : `${escapeHtml(bean.distance)} km estimated`}</strong></div>
+                </div>
+              </section>
+              <div class="actions"><a class="button" href="${whatsapp}" target="_blank" rel="noopener">Request availability ↗</a><a class="button button-outline" href="${whatsapp}" target="_blank" rel="noopener">Contact supplier ↗</a></div>
+              <p class="note">Catalogue details and availability are illustrative. BEANFIND support can help connect you with this supplier; direct supplier checkout is not connected in this prototype.</p>
+            </article>
+          </div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
