@@ -120,6 +120,13 @@
     .sort-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
     .sort-label select { border: 0; background: transparent; color: var(--forest); font: 700 11px var(--head); }
     .products { display: grid; gap: 14px; }
+    .pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
+    .page-button { min-width: 34px; min-height: 34px; padding: 0 9px; border: 1px solid var(--line); background: transparent; color: var(--forest); font: 700 10px var(--head); }
+    .page-button:hover:not(:disabled), .page-button[aria-current="page"] { border-color: var(--forest); background: var(--forest); color: white; }
+    .page-button:disabled { opacity: .4; cursor: not-allowed; }
+    .pagination-label { margin: 0 7px; color: var(--muted); font-size: 10px; }
+    .search-status { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .confirm-search { width: 100%; min-height: 45px; margin-top: 15px; }
     .product-card { display: grid; grid-template-columns: 205px minmax(0,1fr) 126px; min-height: 184px; overflow: hidden; border: 1px solid var(--line); background: #fff; transition: box-shadow .25s, transform .25s; }
     .product-card:hover { box-shadow: 0 12px 30px rgba(27,54,42,.08); transform: translateY(-2px); }
     .product-image { position: relative; min-height: 184px; overflow: hidden; background: #d8ddce; }
@@ -352,7 +359,7 @@
       <div class="wrap">
         <div class="discovery-head">
           <div class="section-heading"><div class="eyebrow">Your next great coffee starts here</div><h2>Discover your green.</h2><p>Tell us what you are looking for. We'll bring the most promising Indonesian lots to the surface.</p></div>
-          <button class="button" id="match-button">Find my matches <span class="arrow">↗</span></button>
+          <p class="search-status" style="margin:0">Set your preferences, then confirm to see your matches.</p>
         </div>
         <div class="discovery-layout">
           <aside class="filters" aria-label="Green coffee filters">
@@ -361,16 +368,19 @@
               <div class="filter-group"><span class="filter-label">Roast compatibility</span><span class="filter-hint">Your desired roast outcome, not a bean attribute.</span><div class="chips" data-filter="roast" data-mode="single"><button class="chip" aria-pressed="false">Low</button><button class="chip" aria-pressed="false">Medium Low</button><button class="chip" aria-pressed="true">Medium</button><button class="chip" aria-pressed="false">Medium Dark</button><button class="chip" aria-pressed="false">Dark</button></div></div>
               <div class="filter-group"><span class="filter-label">Taste profile</span><div class="chips" data-filter="taste"><button class="chip" aria-pressed="false">Sweet</button><button class="chip" aria-pressed="false">Acidity</button><button class="chip" aria-pressed="false">Bitter</button><button class="chip" aria-pressed="false">Full Body</button><button class="chip" aria-pressed="false">Balanced</button></div><div class="custom-row"><label class="sr-only" for="custom-taste">Add a custom taste</label><input id="custom-taste" placeholder="Add a taste…"><button data-add="taste" aria-label="Add custom taste">+</button></div><div class="chips custom-chips" data-custom="taste"></div></div>
               <div class="filter-group"><span class="filter-label">Flavor notes</span><div class="chips" data-filter="flavor"><button class="chip" aria-pressed="false">Blueberry</button><button class="chip" aria-pressed="false">Strawberry</button><button class="chip" aria-pressed="false">Chocolate</button><button class="chip" aria-pressed="false">Caramel</button><button class="chip" aria-pressed="false">Citrus</button><button class="chip" aria-pressed="false">Floral</button><button class="chip" aria-pressed="false">Nutty</button><button class="chip" aria-pressed="false">Vanilla</button><button class="chip" aria-pressed="false">Tropical Fruit</button><button class="chip" aria-pressed="false">Tea-like</button></div><div class="custom-row"><label class="sr-only" for="custom-flavor">Add a custom flavor note</label><input id="custom-flavor" placeholder="Add a flavor…"><button data-add="flavor" aria-label="Add custom flavor note">+</button></div><div class="chips custom-chips" data-custom="flavor"></div></div>
-              <div class="filter-group"><label class="filter-label" for="origin-select">Coffee origin</label><select class="select" id="origin-select"><option value="">All Indonesian origins</option><option>Gayo</option><option>Toraja</option><option>Kintamani</option><option>Flores</option><option>Java</option><option>Papua</option><option>Other</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="origin-select">Coffee origin</label><select class="select" id="origin-select"><option value="">All Indonesian origins</option><option>Aceh</option><option>Bali</option><option>Bengkulu</option><option>Central Java</option><option>East Java</option><option>Flores</option><option>Jambi</option><option>Lampung</option><option>Papua</option><option>Riau</option><option>South Sumatra</option><option>Sulawesi</option><option>West Java</option></select></div>
               <div class="filter-group"><label class="filter-label" for="process-select">Processing method</label><select class="select" id="process-select"><option value="">All methods</option><option>Washed</option><option>Full Washed</option><option>Semi Washed</option><option>Natural</option><option>Wine</option><option>Honey</option><option>Anaerobic</option><option>Wet Hulled</option></select></div>
               <div class="filter-group"><label class="filter-label" for="variety-select">Coffee variety</label><select class="select" id="variety-select"><option value="">All varieties</option><option>Arabica</option><option>Robusta</option><option>Liberica</option><option>Excelsa</option></select></div>
               <div class="filter-group"><span class="filter-label">Budget / kg (IDR)</span><div class="budget-row"><label class="budget-field"><span>Minimum</span><input class="budget-input" id="budget-min" type="number" min="0" step="10000" placeholder="Rp. 0"></label><label class="budget-field"><span>Maximum</span><input class="budget-input" id="budget-max" type="number" min="0" step="10000" placeholder="No limit"></label></div></div>
-              <div class="filter-group"><label class="filter-label" for="city-select">Supplier fulfillment location</label><span class="filter-hint">Supplier warehouse—not the coffee's growing origin.</span><select class="select" id="city-select"><option value="">All Indonesia</option><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Denpasar</option><option>Medan</option><option>Makassar</option><option>Yogyakarta</option><option>Use my location</option></select><div style="height:9px"></div><label class="filter-label" for="distance-select">Maximum distance</label><select class="select" id="distance-select"><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option><option value="all" selected>All Indonesia</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="city-select">Supplier fulfillment location</label><span class="filter-hint">Supplier warehouse—not the coffee's growing origin.</span><select class="select" id="city-select"><option value="">All Indonesia</option><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Bali</option><option>Medan</option><option>Makassar</option><option>Palembang</option><option>Yogyakarta</option><option>Use my location</option></select><div style="height:9px"></div><label class="filter-label" for="distance-select">Maximum distance</label><select class="select" id="distance-select"><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option><option value="all" selected>All Indonesia</option></select><button class="button confirm-search" id="confirm-search" type="button">Confirm preferences &amp; search <span class="arrow">↗</span></button></div>
             </div>
           </aside>
           <div class="results">
             <div class="results-top"><div class="results-count" id="results-count" aria-live="polite"></div><label class="sort-label">Sort by <select id="sort-select"><option value="match">Best match</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
+            <p class="search-status" id="search-status" role="status" aria-live="polite">Set your preferences, then confirm to search the catalog.</p>
             <div class="products" id="products"></div>
+            <nav class="pagination" id="pagination" aria-label="Bean results pages"></nav>
+            <p class="search-status">Illustrative demo catalog: supplier, price, and stock details are fictional sample data.</p>
           </div>
         </div>
       </div>
@@ -436,24 +446,23 @@
     <p class="assistant-note" id="assistant-note">Demo mode: responses use local catalog guidance, not a live AI model. Don't share sensitive information. Never put API keys in this page.</p>
   </dialog>
 
+  <script src="beanfind-20-fake-beans.js"></script>
   <script>
     (() => {
-      const products = [
-        { id: 1, name: "Gayo Atu Lintang", origin: "Gayo", region: "Atu Lintang, Aceh", process: "Washed", variety: "Arabica", roast: ["Medium", "Medium Dark"], taste: ["Sweet", "Balanced", "Full Body"], flavor: ["Chocolate", "Caramel", "Nutty"], price: 142000, supplier: "Dataran Coffee Collective", city: "Medan", distance: 0, image: "photo-1445116572660-236099ec97a0", stock: "200 kg available", stockKg: 200, altitude: "1,300–1,600 masl", scoreNote: "A balanced, cocoa-led cup with gentle sweetness and a rounded body." },
-        { id: 2, name: "Kintamani Moonrise", origin: "Kintamani", region: "Kintamani, Bali", process: "Natural", variety: "Arabica", roast: ["Low", "Medium Low", "Medium"], taste: ["Sweet", "Acidity", "Balanced"], flavor: ["Blueberry", "Citrus", "Tropical Fruit"], price: 198000, supplier: "Bali Highlands Co.", city: "Denpasar", distance: 0, image: "photo-1501339847302-ac426a4a7cbb", stock: "120 kg available", stockKg: 120, altitude: "1,200–1,500 masl", scoreNote: "Juicy tropical fruit and bright citrus meet a clean, sweet finish." },
-        { id: 3, name: "Toraja Sapan Reserve", origin: "Toraja", region: "Sapan, Sulawesi", process: "Wet Hulled", variety: "Arabica", roast: ["Medium", "Medium Dark", "Dark"], taste: ["Full Body", "Sweet", "Bitter"], flavor: ["Chocolate", "Spice", "Nutty"], price: 176000, supplier: "Sulawesi Origin Works", city: "Makassar", distance: 0, image: "photo-1511537190424-bbbab87ac5eb", stock: "350 kg available", stockKg: 350, altitude: "1,400–1,800 masl", scoreNote: "A structured, full-bodied lot with cocoa, spice, and earthy sweetness." },
-        { id: 4, name: "Flores Bajawa Honey", origin: "Flores", region: "Bajawa, East Nusa Tenggara", process: "Honey", variety: "Arabica", roast: ["Low", "Medium Low", "Medium"], taste: ["Sweet", "Acidity"], flavor: ["Caramel", "Strawberry", "Floral"], price: 185000, supplier: "Nusa Bean Traders", city: "Surabaya", distance: 0, image: "photo-1495474472287-4d71bcdd2085", stock: "85 kg available", stockKg: 85, altitude: "1,200–1,600 masl", scoreNote: "Soft acidity, honey-like sweetness, and a delicate floral aroma." },
-        { id: 5, name: "Java Ijen Estate", origin: "Java", region: "Ijen, East Java", process: "Full Washed", variety: "Arabica", roast: ["Medium Low", "Medium", "Medium Dark"], taste: ["Balanced", "Sweet", "Acidity"], flavor: ["Tea-like", "Citrus", "Vanilla"], price: 164000, supplier: "Archipelago Green Co.", city: "Bandung", distance: 0, image: "photo-1442512595331-e89e73853f31", stock: "240 kg available", stockKg: 240, altitude: "1,400–1,700 masl", scoreNote: "A clean, balanced profile with citrus brightness and a tea-like finish." },
-        { id: 6, name: "Papua Wamena Lot 08", origin: "Papua", region: "Wamena, Papua", process: "Semi Washed", variety: "Arabica", roast: ["Medium", "Medium Dark"], taste: ["Full Body", "Balanced"], flavor: ["Chocolate", "Vanilla", "Nutty"], price: 228000, supplier: "Eastern Isles Coffee", city: "Jakarta", distance: 0, image: "photo-1498804103079-a6351b050096", stock: "60 kg available", stockKg: 60, altitude: "1,500–1,700 masl", scoreNote: "A smooth, rounded cup with cocoa, vanilla, and toasted-nut notes." },
-        { id: 7, name: "Lintong Robusta Select", origin: "Gayo", region: "Lintong, North Sumatra", process: "Natural", variety: "Robusta", roast: ["Medium Dark", "Dark"], taste: ["Bitter", "Full Body"], flavor: ["Chocolate", "Nutty"], price: 96000, supplier: "Dataran Coffee Collective", city: "Medan", distance: 0, image: "photo-1511920170033-f8396924c348", stock: "500 kg available", stockKg: 500, altitude: "900–1,200 masl", scoreNote: "A bold, full-bodied profile with cocoa bitterness and a nutty finish." },
-        { id: 8, name: "Kalimantan Liberica", origin: "Other", region: "Kalimantan, Indonesia", process: "Anaerobic", variety: "Liberica", roast: ["Medium", "Medium Dark"], taste: ["Sweet", "Full Body"], flavor: ["Tropical Fruit", "Floral"], price: 265000, supplier: "Archipelago Green Co.", city: "Yogyakarta", distance: 0, image: "photo-1497515114629-f71d768fd07c", stock: "45 kg available", stockKg: 45, altitude: "100–500 masl", scoreNote: "Distinctive tropical-fruit character, floral aromatics, and a rich body." }
-      ];
+      const products = window.BEANFIND_BEAN_CATALOG.map(bean => ({
+        ...bean,
+        flavor: bean.notes,
+        image: bean.img,
+        stockKg: bean.stock,
+        stock: `${bean.stock} kg available`
+      }));
       const cityCoordinates = {
         Jakarta: [-6.2088, 106.8456], Bandung: [-6.9175, 107.6191], Surabaya: [-7.2575, 112.7521],
-        Denpasar: [-8.6705, 115.2126], Medan: [3.5952, 98.6722], Makassar: [-5.1477, 119.4327],
-        Yogyakarta: [-7.7956, 110.3695]
+        Bali: [-8.6705, 115.2126], Medan: [3.5952, 98.6722], Makassar: [-5.1477, 119.4327],
+        Palembang: [-2.9761, 104.7754], Yogyakarta: [-7.7956, 110.3695]
       };
-      const state = { taste: [], flavor: [], roast: ["Medium"], city: "", maxDistance: "all", userCoordinates: null };
+      const state = { taste: [], flavor: [], roast: ["Medium"], city: "", maxDistance: "all", userCoordinates: null, page: 1, hasSearched: false, appliedCriteria: null };
+      const pageSize = 6;
       const compareIds = new Set();
       const byId = id => document.getElementById(id);
       const formatRupiah = value => `Rp. ${new Intl.NumberFormat("id-ID").format(value)}`;
@@ -467,62 +476,68 @@
       const selected = type => [...document.querySelectorAll(`[data-filter="${type}"] .chip[aria-pressed="true"]`)].map(el => el.textContent.trim());
       const customSelected = type => [...document.querySelectorAll(`[data-custom="${type}"] .chip`)].map(el => el.dataset.value);
       const overlaps = (a, b) => a.some(item => b.some(other => item.toLowerCase() === other.toLowerCase()));
-      const scoreProduct = product => {
-        const taste = [...selected("taste"), ...customSelected("taste")];
-        const flavor = [...selected("flavor"), ...customSelected("flavor")];
-        const roast = selected("roast");
-        const origin = byId("origin-select").value;
-        const process = byId("process-select").value;
-        const minBudget = Number(byId("budget-min").value) || 0;
-        const maxBudget = Number(byId("budget-max").value) || Infinity;
-        const criteria = [];
-        if (flavor.length) criteria.push([30, overlaps(flavor, product.flavor) ? 1 : 0]);
-        if (taste.length) criteria.push([25, overlaps(taste, product.taste) ? 1 : 0]);
-        if (roast.length) criteria.push([15, overlaps(roast, product.roast) ? 1 : 0]);
-        if (origin) criteria.push([10, product.origin.toLowerCase() === origin.toLowerCase() ? 1 : 0]);
-        if (process) criteria.push([10, product.process.toLowerCase() === process.toLowerCase() ? 1 : 0]);
+      const captureCriteria = () => ({
+        taste: [...selected("taste"), ...customSelected("taste")],
+        flavor: [...selected("flavor"), ...customSelected("flavor")],
+        roast: selected("roast"),
+        origin: byId("origin-select").value,
+        process: byId("process-select").value,
+        variety: byId("variety-select").value,
+        minBudget: Number(byId("budget-min").value) || 0,
+        maxBudget: Number(byId("budget-max").value) || Infinity,
+        city: state.city,
+        userCoordinates: state.userCoordinates,
+        maxDistance: state.maxDistance
+      });
+      const scoreProduct = (product, criteria = state.appliedCriteria || captureCriteria()) => {
+        const { taste, flavor, roast, origin, process, minBudget, maxBudget, city, userCoordinates } = criteria;
+        const activeCriteria = [];
+        if (flavor.length) activeCriteria.push([30, overlaps(flavor, product.flavor) ? 1 : 0]);
+        if (taste.length) activeCriteria.push([25, overlaps(taste, product.taste) ? 1 : 0]);
+        if (roast.length) activeCriteria.push([15, overlaps(roast, product.roast) ? 1 : 0]);
+        if (origin) activeCriteria.push([10, product.origin.toLowerCase() === origin.toLowerCase() ? 1 : 0]);
+        if (process) {
+          const processMatches = product.process.toLowerCase() === process.toLowerCase() || process === "Washed" && product.process.toLowerCase().includes("washed");
+          activeCriteria.push([10, processMatches ? 1 : 0]);
+        }
         if (minBudget || maxBudget !== Infinity) {
           let budgetFit = 1;
           if (product.price < minBudget) budgetFit = Math.max(0, 1 - (minBudget - product.price) / Math.max(minBudget, 1));
           if (product.price > maxBudget) budgetFit = Math.max(0, 1 - (product.price - maxBudget) / Math.max(maxBudget, 1));
-          criteria.push([10, budgetFit]);
+          activeCriteria.push([10, budgetFit]);
         }
-        const activeWeight = criteria.reduce((sum, item) => sum + item[0], 0);
-        const productScore = activeWeight ? criteria.reduce((sum, item) => sum + item[0] * item[1], 0) / activeWeight : 0.8;
+        const activeWeight = activeCriteria.reduce((sum, item) => sum + item[0], 0);
+        const productScore = activeWeight ? activeCriteria.reduce((sum, item) => sum + item[0] * item[1], 0) / activeWeight : 0.8;
         let locationScore = 1, distance = null;
-        if (state.city && state.userCoordinates) {
-          distance = haversine(state.userCoordinates, cityCoordinates[product.city]);
+        if (city && userCoordinates) {
+          distance = haversine(userCoordinates, cityCoordinates[product.city]);
           locationScore = Math.max(0, 1 - distance / 500);
-        } else if (state.city) {
-          distance = haversine(cityCoordinates[state.city], cityCoordinates[product.city]);
+        } else if (city) {
+          distance = haversine(cityCoordinates[city], cityCoordinates[product.city]);
           locationScore = Math.max(0, 1 - distance / 500);
         }
         const finalScore = (productScore * .85 + locationScore * .15) * 100;
         return { productScore, locationScore, finalScore, distance };
       };
-      const getCandidates = () => {
-        const origin = byId("origin-select").value;
-        const process = byId("process-select").value;
-        const variety = byId("variety-select").value;
-        const min = Number(byId("budget-min").value) || 0;
-        const max = Number(byId("budget-max").value) || Infinity;
-        const distanceLimit = state.maxDistance === "all" ? Infinity : Number(state.maxDistance);
+      const getCandidates = (criteria = state.appliedCriteria || captureCriteria()) => {
+        const { origin, process, variety, minBudget, maxBudget, city, userCoordinates, maxDistance } = criteria;
+        const distanceLimit = maxDistance === "all" ? Infinity : Number(maxDistance);
         return products.filter(product => {
           if (origin && product.origin !== origin) return false;
-          if (process && product.process !== process) return false;
+          if (process && product.process !== process && !(process === "Washed" && product.process.toLowerCase().includes("washed"))) return false;
           if (variety && product.variety !== variety) return false;
-          if (product.price < min || product.price > max) return false;
-          if (state.city) {
-            const coords = state.userCoordinates || cityCoordinates[state.city];
+          if (product.price < minBudget || product.price > maxBudget) return false;
+          if (city) {
+            const coords = userCoordinates || cityCoordinates[city];
             if (haversine(coords, cityCoordinates[product.city]) > distanceLimit) return false;
           }
           return true;
-        }).map(product => ({ product, score: scoreProduct(product) }));
+        }).map(product => ({ product, score: scoreProduct(product, criteria) }));
       };
       const detailHref = (product, score) => {
         const bean = {
           ...product,
-          image: `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=1200&q=85`,
+          image: product.image,
           scoreNote: product.scoreNote,
           matchScore: Math.round(score.finalScore),
           productScore: Math.round(score.productScore * 100),
@@ -669,34 +684,65 @@
           supplierCity: state.city || "All Indonesia",
           maximumDistanceKm: state.maxDistance
         },
-        candidates: getCandidates().slice(0, 8).map(({ product, score }) => ({
+        candidates: getCandidates(captureCriteria()).slice(0, 8).map(({ product, score }) => ({
           name: product.name, origin: product.origin, region: product.region, variety: product.variety,
           processing: product.process, roastCompatibility: product.roast, taste: product.taste,
           flavor: product.flavor, priceIdrPerKg: product.price, supplier: product.supplier,
           fulfillmentCity: product.city, stock: product.stock, matchScore: Math.round(score.finalScore)
         }))
       });
+      const markPreferencesChanged = () => {
+        byId("search-status").textContent = state.hasSearched
+          ? "Preferences changed. Results still show your last confirmed search—confirm again to update them."
+          : "Choose your preferences, then confirm to search the 20-bean catalog.";
+      };
+      const renderPagination = totalPages => {
+        const pagination = byId("pagination");
+        if (totalPages < 2) { pagination.replaceChildren(); return; }
+        const buttons = [
+          `<button class="page-button" type="button" data-page="${state.page - 1}" aria-label="Previous page" ${state.page === 1 ? "disabled" : ""}>←</button>`,
+          ...Array.from({ length: totalPages }, (_, index) => {
+            const page = index + 1;
+            return `<button class="page-button" type="button" data-page="${page}" aria-label="Page ${page}" ${page === state.page ? 'aria-current="page"' : ""}>${page}</button>`;
+          }),
+          `<span class="pagination-label">Page ${state.page} of ${totalPages}</span>`,
+          `<button class="page-button" type="button" data-page="${state.page + 1}" aria-label="Next page" ${state.page === totalPages ? "disabled" : ""}>→</button>`
+        ];
+        pagination.innerHTML = buttons.join("");
+      };
       const render = () => {
+        const container = byId("products");
+        if (!state.hasSearched) {
+          byId("results-count").innerHTML = `<strong>${products.length} green coffees</strong> in our catalog`;
+          container.innerHTML = '<div class="empty-state"><strong>Ready when you are.</strong>Set your filters, then confirm your preferences to search the beans.</div>';
+          byId("pagination").replaceChildren();
+          renderCompareTray();
+          return;
+        }
         const matching = getCandidates();
         const sort = byId("sort-select").value;
         matching.sort((a, b) => sort === "price-low" ? a.product.price - b.product.price : sort === "price-high" ? b.product.price - a.product.price : b.score.finalScore - a.score.finalScore);
         byId("results-count").innerHTML = `<strong>${matching.length} green ${matching.length === 1 ? "coffee" : "coffees"}</strong> to explore`;
-        const container = byId("products");
+        state.page = Math.max(1, Math.min(state.page, Math.ceil(matching.length / pageSize) || 1));
         if (!matching.length) {
           container.innerHTML = '<div class="empty-state"><strong>No beans found just yet.</strong>Try widening your budget, distance, or origin filters.</div>';
+          byId("pagination").replaceChildren();
           renderCompareTray();
           return;
         }
-        container.innerHTML = matching.map(({ product, score }) => {
+        const pageResults = matching.slice((state.page - 1) * pageSize, state.page * pageSize);
+        container.innerHTML = pageResults.map(({ product, score }) => {
           const href = detailHref(product, score);
           const isCompared = compareIds.has(product.id);
+          const image = product.image.startsWith("https://images.unsplash.com/") ? product.image : "";
           return `
           <article class="product-card">
-            <div class="product-image"><img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=600&q=75" alt="${product.origin} green coffee sourcing" loading="lazy"><span class="product-origin-tag">${product.origin} · Indonesia</span></div>
-            <div class="product-info"><div class="product-meta"><span class="meta-tag">${product.variety}</span><span class="meta-tag">${product.process}</span></div><h3><a href="${href}">${product.name}</a></h3><p class="supplier">${product.supplier}</p><div class="flavors">${product.flavor.slice(0,3).map(note => `<span class="flavor">${note}</span>`).join("")}</div><p class="supplier-location">Fulfilled from ${product.city} · ${product.stock}</p></div>
+            <div class="product-image"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.origin)} green coffee sourcing" loading="lazy"><span class="product-origin-tag">${escapeHtml(product.origin)} · Indonesia</span></div>
+            <div class="product-info"><div class="product-meta"><span class="meta-tag">${escapeHtml(product.variety)}</span><span class="meta-tag">${escapeHtml(product.process)}</span></div><h3><a href="${href}">${escapeHtml(product.name)}</a></h3><p class="supplier">${escapeHtml(product.supplier)}</p><div class="flavors">${product.flavor.slice(0,3).map(note => `<span class="flavor">${escapeHtml(note)}</span>`).join("")}</div><p class="supplier-location">Fulfilled from ${escapeHtml(product.city)} · ${escapeHtml(product.stock)}</p></div>
             <div class="product-side"><div class="score">${Math.round(score.finalScore)}%<small>match</small></div><div class="price">${formatRupiah(product.price)}<small>per kg · indicative</small></div><a class="sample-button" href="${href}">View details ↗</a><button class="sample-button compare-button" type="button" data-compare="${product.id}" aria-pressed="${isCompared}">${isCompared ? "Selected" : "Compare"}</button></div>
           </article>`;
         }).join("");
+        renderPagination(Math.ceil(matching.length / pageSize));
         renderCompareTray();
       };
       document.querySelectorAll("[data-filter]").forEach(group => {
@@ -709,7 +755,7 @@
           } else {
             button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true");
           }
-          render();
+          markPreferencesChanged();
         });
       });
       document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
@@ -731,18 +777,22 @@
         remove.textContent = "×";
         remove.setAttribute("aria-hidden", "true");
         chip.append(label, remove);
-        chip.addEventListener("click", () => { chip.remove(); render(); });
+        chip.addEventListener("click", () => { chip.remove(); markPreferencesChanged(); });
         customContainer.append(chip);
         input.value = "";
-        render();
+        markPreferencesChanged();
       }));
       document.querySelectorAll(".custom-row input").forEach(input => input.addEventListener("keydown", event => {
         if (event.key === "Enter") { event.preventDefault(); input.nextElementSibling.click(); }
       }));
-      ["origin-select", "process-select", "variety-select", "budget-min", "budget-max", "sort-select", "distance-select"].forEach(id => byId(id).addEventListener("change", () => {
+      ["origin-select", "process-select", "variety-select", "budget-min", "budget-max", "distance-select"].forEach(id => byId(id).addEventListener("change", () => {
         if (id === "distance-select") state.maxDistance = byId(id).value;
-        render();
+        markPreferencesChanged();
       }));
+      byId("sort-select").addEventListener("change", () => {
+        state.page = 1;
+        if (state.hasSearched) render();
+      });
       byId("city-select").addEventListener("change", event => {
         const city = event.target.value;
         if (city === "Use my location") {
@@ -751,13 +801,13 @@
             state.userCoordinates = [position.coords.latitude, position.coords.longitude];
             state.city = "My location";
             showToast("Using your current location for supplier distance.");
-            render();
+            markPreferencesChanged();
           }, () => { event.target.value = state.city; showToast("Location permission was not granted. Choose a city instead."); });
           return;
         }
         state.userCoordinates = null;
         state.city = city;
-        render();
+        markPreferencesChanged();
       });
       byId("reset-button").addEventListener("click", () => {
         document.querySelectorAll(".chip[aria-pressed='true']").forEach(chip => chip.setAttribute("aria-pressed", "false"));
@@ -766,10 +816,24 @@
         ["origin-select", "process-select", "variety-select", "budget-min", "budget-max"].forEach(id => byId(id).value = "");
         byId("city-select").value = "";
         byId("distance-select").value = "all";
+        byId("sort-select").value = "match";
         state.taste = []; state.flavor = []; state.roast = ["Medium"]; state.city = ""; state.userCoordinates = null; state.maxDistance = "all";
-        render();
+        state.page = 1;
+        markPreferencesChanged();
       });
-      byId("match-button").addEventListener("click", () => {
+      byId("confirm-search").addEventListener("click", () => {
+        state.appliedCriteria = captureCriteria();
+        state.hasSearched = true;
+        state.page = 1;
+        byId("search-status").textContent = "Showing results for your confirmed preferences. Change filters and confirm again to update them.";
+        byId("confirm-search").innerHTML = 'Update results <span class="arrow">↗</span>';
+        render();
+        byId("products").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      byId("pagination").addEventListener("click", event => {
+        const button = event.target.closest("[data-page]");
+        if (!button || button.disabled) return;
+        state.page = Number(button.dataset.page);
         render();
         byId("products").scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -820,7 +884,7 @@
         byId("assistant-send").disabled = true;
         const loadingMessage = appendChatMessage(aiEndpoint ? "Checking your preferences…" : "Looking through the sample catalog…", "assistant");
         const context = getAssistantContext();
-        const localConsultation = getLocalConsultation(message, getCandidates());
+        const localConsultation = getLocalConsultation(message, getCandidates(captureCriteria()));
         try {
           let reply = localConsultation.reply;
           if (aiEndpoint) {
