@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d32">
-  <meta name="description" content="Green coffee lot details and supplier contact information from BEANFIND.">
-  <title>Bean details | BEANFIND</title>
+  <meta name="description" content="Green coffee lot details and supplier contact information from BEANFIND." data-i18n-content="detail.description">
+  <title data-i18n-title="detail.title">Bean details | BEANFIND</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -31,6 +31,10 @@
     .brand-mark { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--forest); border-radius: 50%; font-size: 13px; }
     .back-link { color: var(--forest); font: 700 11px var(--head); text-decoration: none; }
     .back-link:hover { color: var(--clay); }
+    .back-short { display: none; }
+    .nav-tools { display: flex; align-items: center; gap: 20px; }
+    .language-select { height: 34px; padding: 0 7px; border: 1px solid var(--line); background: transparent; color: var(--forest); font: 700 10px var(--head); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .wrap { width: min(1120px, calc(100% - 48px)); margin: 38px auto 70px; }
     .crumb { margin: 0 0 22px; color: var(--muted); font: 700 9px var(--head); letter-spacing: .14em; }
     .layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 48px; align-items: start; }
@@ -69,11 +73,21 @@
     .footer { padding: 24px; color: #8d9990; font-size: 10px; text-align: center; }
     @media (max-width: 760px) {
       .nav { height: 66px; padding: 0 18px; }
+      .nav-tools { gap: 10px; }
+      .language-select { max-width: 118px; }
       .wrap { width: min(100% - 36px, 540px); margin-top: 26px; }
       .layout { grid-template-columns: 1fr; gap: 25px; }
       .photo { position: static; min-height: 300px; }
       .photo img { min-height: 300px; max-height: 430px; }
       .support { align-items: flex-start; flex-direction: column; padding: 23px; }
+    }
+    @media (max-width: 360px) {
+      .brand { gap: 6px; font-size: 13px; }
+      .brand-mark { width: 23px; height: 23px; }
+      .nav-tools { gap: 7px; }
+      .language-select { max-width: 86px; }
+      .back-full { display: none; }
+      .back-short { display: inline; }
     }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
@@ -81,23 +95,54 @@
 <body>
   <header class="nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span> BEANFIND</a>
-    <a class="back-link" href="index.html#discover">← Back to discovery</a>
+    <div class="nav-tools"><label class="sr-only" for="language-select" data-i18n="language.label">Choose language</label><select class="language-select" id="language-select" aria-label="Choose language" data-i18n-aria-label="language.label"><option value="en" data-i18n="language.english">English</option><option value="id" data-i18n="language.indonesian">Bahasa Indonesia</option></select><a class="back-link" id="back-link" href="index.html#discover"><span class="back-full" data-i18n="detail.back">← Back to discovery</span><span class="back-short" data-i18n="detail.back-short">← Back</span></a></div>
   </header>
   <main class="wrap">
-    <p class="crumb">DISCOVERY / BEAN DETAILS</p>
+    <p class="crumb" data-i18n="detail.crumb">DISCOVERY / BEAN DETAILS</p>
     <div id="content" aria-live="polite"></div>
     <section class="support">
-      <div><strong>Need help choosing this bean?</strong><p>Customer support · +62-811-243-765</p></div>
-      <div class="support-actions"><a id="support-whatsapp" href="https://wa.me/62811243765" target="_blank" rel="noopener">WhatsApp support ↗</a><a href="tel:+62811243765">Call support</a></div>
+      <div><strong data-i18n="detail.support-title">Need help choosing this bean?</strong><p data-i18n="detail.customer-support">Customer support · +62-811-243-765</p></div>
+      <div class="support-actions"><a id="support-whatsapp" href="https://wa.me/62811243765" target="_blank" rel="noopener"><span data-i18n="detail.whatsapp">WhatsApp support</span> ↗</a><a href="tel:+62811243765" data-i18n="detail.call">Call support</a></div>
     </section>
   </main>
-  <footer class="footer">BEANFIND · Indonesian green coffee discovery and sourcing</footer>
+  <footer class="footer" data-i18n="detail.footer">BEANFIND · Indonesian green coffee discovery and sourcing</footer>
+  <script src="beanfind-i18n.js"></script>
   <script>
     (() => {
+      const i18n = window.BeanfindI18n;
+      const t = (key, values) => i18n.t(key, values);
+      const terms = {
+        "Central Java": "filter.origin-central-java", "East Java": "filter.origin-east-java",
+        "South Sumatra": "filter.origin-south-sumatra", "West Java": "filter.origin-west-java",
+        "Full Washed": "filter.process-full-washed", "Semi Washed": "filter.process-semi-washed",
+        Washed: "filter.process-washed", Natural: "filter.process-natural", Wine: "filter.process-wine",
+        Honey: "filter.process-honey", Anaerobic: "filter.process-anaerobic", "Wet Hulled": "filter.process-wet-hulled",
+        Low: "filter.roast-low", "Medium Low": "filter.roast-medium-low", Medium: "filter.roast-medium",
+        "Medium Dark": "filter.roast-medium-dark", Dark: "filter.roast-dark",
+        Sweet: "filter.taste-sweet", Acidity: "filter.taste-acidity", Bitter: "filter.taste-bitter",
+        "Full Body": "filter.taste-body", "Full body": "filter.taste-body", Balanced: "filter.taste-balanced", Blueberry: "filter.flavor-blueberry",
+        Strawberry: "filter.flavor-strawberry", Chocolate: "filter.flavor-chocolate", Caramel: "filter.flavor-caramel",
+        Citrus: "filter.flavor-citrus", Floral: "filter.flavor-floral", Nutty: "filter.flavor-nutty",
+        Vanilla: "filter.flavor-vanilla", "Tropical Fruit": "filter.flavor-tropical",
+        "Tropical fruit": "filter.flavor-tropical", "Tea-like": "filter.flavor-tea",
+        "Dried fruit": "filter.flavor-dried-fruit", Jackfruit: "filter.flavor-jackfruit",
+        Orange: "filter.flavor-orange", Spice: "filter.flavor-spice", Tamarind: "filter.flavor-tamarind",
+        Tobacco: "filter.flavor-tobacco", "Wine-like": "filter.flavor-wine"
+      };
+      const term = value => terms[value] ? t(terms[value]) : value;
       const content = document.getElementById("content");
       const escapeHtml = value => String(value ?? "—").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
       const money = value => `Rp. ${new Intl.NumberFormat("id-ID").format(Number(value) || 0)}`;
       const asList = value => Array.isArray(value) ? value : [];
+      const getHomeHref = () => `index.html?lang=${encodeURIComponent(i18n.getLanguage())}#discover`;
+      const updateNavigation = () => {
+        const homeHref = getHomeHref();
+        document.querySelector(".brand").href = homeHref.replace("#discover", "");
+        document.getElementById("back-link").href = homeHref;
+        const errorBack = content.querySelector(".error a");
+        if (errorBack) errorBack.href = homeHref;
+      };
+      updateNavigation();
       let bean;
       try {
         const payload = new URLSearchParams(window.location.search).get("bean");
@@ -105,47 +150,60 @@
       } catch {
         bean = null;
       }
+      let whatsapp = "";
+      const buildWhatsAppUrl = () => {
+        const message = i18n.getLanguage() === "id"
+          ? `Halo BEANFIND, saya tertarik dengan ${bean.name} dari ${bean.supplier}. Mohon informasikan ketersediaan dan detail pembelian.`
+          : `Hello BEANFIND, I am interested in ${bean.name} from ${bean.supplier}. Please share availability and purchasing details.`;
+        return `https://wa.me/62811243765?text=${encodeURIComponent(message)}`;
+      };
       if (!bean || typeof bean !== "object" || !bean.name) {
-        content.innerHTML = '<div class="error"><h1>Bean details unavailable.</h1><p>Return to discovery and select a bean to view its profile.</p><a class="button button-outline" href="index.html#discover">Back to discovery</a></div>';
+        content.innerHTML = `<div class="error"><h1>${escapeHtml(t("detail.error-title"))}</h1><p>${escapeHtml(t("detail.error-body"))}</p><a class="button button-outline" href="${getHomeHref()}">${escapeHtml(t("detail.error-back"))}</a></div>`;
       } else {
-        const message = `Hello BEANFIND, I am interested in ${bean.name} from ${bean.supplier}. Please share availability and purchasing details.`;
-        const whatsapp = `https://wa.me/62811243765?text=${encodeURIComponent(message)}`;
+        whatsapp = buildWhatsAppUrl();
         const image = typeof bean.image === "string" && bean.image.startsWith("https://images.unsplash.com/") ? bean.image : "";
         document.getElementById("support-whatsapp").href = whatsapp;
-        const scoreLabel = Number.isFinite(Number(bean.matchScore)) ? `${Number(bean.matchScore)}% match` : "Selected bean";
+        const scoreLabel = Number.isFinite(Number(bean.matchScore)) ? t("detail.match", { score: Number(bean.matchScore) }) : t("detail.selected-bean");
         const notes = asList(bean.flavor);
         const taste = asList(bean.taste);
         const roast = asList(bean.roast);
+        const region = typeof bean.region === "string" ? bean.region.split(",").map(value => term(value.trim())).join(", ") : bean.region;
         content.innerHTML = `
           <div class="layout">
-            <div class="photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(bean.name)} green coffee" fetchpriority="high"><span class="photo-note">${escapeHtml(bean.origin)} · Indonesia</span></div>
+            <div class="photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(bean.name)} green coffee" fetchpriority="high"><span class="photo-note">${escapeHtml(term(bean.origin))} · Indonesia</span></div>
             <article>
-              <div class="kicker">${escapeHtml(bean.variety)} · ${escapeHtml(bean.origin)}</div>
+              <div class="kicker">${escapeHtml(bean.variety)} · ${escapeHtml(term(bean.origin))}</div>
               <h1>${escapeHtml(bean.name)}</h1>
-              <p class="supplier">Supplied by ${escapeHtml(bean.supplier)} · fulfills from ${escapeHtml(bean.city)}</p>
-              <div class="match">${escapeHtml(scoreLabel)}${Number.isFinite(Number(bean.productScore)) ? ` · ${Number(bean.productScore)}% product fit` : ""}</div>
-              <div class="price">${money(bean.price)} <small>/ kg · indicative</small></div>
-              <p class="description">${escapeHtml(bean.scoreNote || "Explore the profile and contact BEANFIND support for current lot availability.")}</p>
-              <section class="section"><h2>Flavor notes</h2><div class="chips">${notes.map(note => `<span class="chip">${escapeHtml(note)}</span>`).join("") || '<span class="chip">Not specified</span>'}</div></section>
-              <section class="section"><h2>Taste profile</h2><div class="chips">${taste.map(item => `<span class="chip">${escapeHtml(item)}</span>`).join("") || '<span class="chip">Not specified</span>'}</div></section>
+              <p class="supplier">${escapeHtml(t("detail.supplied-by", { supplier: bean.supplier, city: bean.city }))}</p>
+              <div class="match">${escapeHtml(scoreLabel)}${Number.isFinite(Number(bean.productScore)) ? escapeHtml(t("detail.product-fit", { score: Number(bean.productScore) })) : ""}</div>
+              <div class="price">${money(bean.price)} <small>${escapeHtml(t("detail.per-kg"))}</small></div>
+              <p class="description">${escapeHtml(bean.scoreNote || t("detail.description-fallback"))}</p>
+              <section class="section"><h2>${escapeHtml(t("detail.flavor"))}</h2><div class="chips">${notes.map(note => `<span class="chip">${escapeHtml(term(note))}</span>`).join("") || `<span class="chip">${escapeHtml(t("detail.not-specified"))}</span>`}</div></section>
+              <section class="section"><h2>${escapeHtml(t("detail.taste"))}</h2><div class="chips">${taste.map(item => `<span class="chip">${escapeHtml(term(item))}</span>`).join("") || `<span class="chip">${escapeHtml(t("detail.not-specified"))}</span>`}</div></section>
               <section class="section">
-                <h2>Bean specifications</h2>
+                <h2>${escapeHtml(t("detail.specifications"))}</h2>
                 <div class="grid">
-                  <div class="datum"><span>Origin / region</span><strong>${escapeHtml(bean.origin)} · ${escapeHtml(bean.region)}</strong></div>
-                  <div class="datum"><span>Variety</span><strong>${escapeHtml(bean.variety)}</strong></div>
-                  <div class="datum"><span>Processing</span><strong>${escapeHtml(bean.process)}</strong></div>
-                  <div class="datum"><span>Altitude</span><strong>${escapeHtml(bean.altitude)}</strong></div>
-                  <div class="datum"><span>Roast compatibility</span><strong>${escapeHtml(roast.join(", ") || "Not specified")}</strong></div>
-                  <div class="datum"><span>Available stock</span><strong>${escapeHtml(bean.stock || `${bean.stockKg || "—"} kg`)}</strong></div>
-                  <div class="datum"><span>Supplier warehouse</span><strong>${escapeHtml(bean.city)}</strong></div>
-                  <div class="datum"><span>Distance from your shop</span><strong>${bean.distance === null || bean.distance === undefined ? "All Indonesia" : `${escapeHtml(bean.distance)} km estimated`}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.origin-region"))}</span><strong>${escapeHtml(term(bean.origin))} · ${escapeHtml(region)}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.variety"))}</span><strong>${escapeHtml(bean.variety)}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.processing"))}</span><strong>${escapeHtml(term(bean.process))}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.altitude"))}</span><strong>${escapeHtml(bean.altitude)}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.roast"))}</span><strong>${escapeHtml(roast.map(term).join(", ") || t("detail.not-specified"))}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.stock"))}</span><strong>${escapeHtml(t("detail.stock-value", { stock: bean.stockKg ?? "—" }))}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.warehouse"))}</span><strong>${escapeHtml(bean.city)}</strong></div>
+                  <div class="datum"><span>${escapeHtml(t("detail.distance"))}</span><strong>${bean.distance === null || bean.distance === undefined ? escapeHtml(t("detail.nationwide")) : escapeHtml(t("detail.distance-km", { distance: bean.distance }))}</strong></div>
                 </div>
               </section>
-              <div class="actions"><a class="button" href="${whatsapp}" target="_blank" rel="noopener">Request availability ↗</a><a class="button button-outline" href="${whatsapp}" target="_blank" rel="noopener">Contact supplier ↗</a></div>
-              <p class="note">Catalogue details and availability are illustrative. BEANFIND support can help connect you with this supplier; direct supplier checkout is not connected in this prototype.</p>
+              <div class="actions"><a class="button" href="${whatsapp}" target="_blank" rel="noopener">${escapeHtml(t("detail.availability"))} ↗</a><a class="button button-outline" href="${whatsapp}" target="_blank" rel="noopener">${escapeHtml(t("detail.contact-supplier"))} ↗</a></div>
+              <p class="note">${escapeHtml(t("detail.note"))}</p>
             </article>
           </div>`;
       }
+      window.addEventListener("beanfind:languagechange", () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", i18n.getLanguage());
+        window.history.replaceState(null, "", url);
+        window.location.reload();
+      });
     })();
   </script>
 </body>

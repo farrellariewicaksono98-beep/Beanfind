@@ -1,11 +1,11 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d32">
-  <meta name="description" content="Discover and source Indonesian green coffee beans that match your coffee identity.">
-  <title>BEANFIND — Find your coffee identity</title>
+  <meta name="description" data-i18n-content="page.description" content="Discover and source Indonesian green coffee beans that match your coffee identity.">
+  <title data-i18n-title="page.title">BEANFIND — Find your coffee identity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -49,6 +49,7 @@
     .nav-links { display: flex; align-items: center; gap: 36px; color: #47574e; font-size: 12px; font-weight: 600; }
     .nav-links a:hover { color: var(--clay); }
     .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .language-select { height: 36px; padding: 0 8px; border: 1px solid var(--line); background: transparent; color: var(--forest); font: 700 10px var(--head); }
     .login { padding: 0; border: 0; background: none; color: var(--forest); font: 700 12px var(--head); }
     .nav-cta { min-height: 40px; padding: 0 16px; }
     .menu-toggle { display: none; width: 42px; height: 40px; border: 1px solid var(--line); background: none; color: var(--forest); }
@@ -92,7 +93,7 @@
     .discovery-head .section-heading { margin: 0; }
     .discovery-head .section-heading h2 { margin-bottom: 10px; }
     .discovery-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 32px; align-items: start; }
-    .filters { position: sticky; top: 98px; padding: 23px; border: 1px solid var(--line); background: #fff; }
+    .filters { position: sticky; top: 98px; min-width: 0; padding: 23px; border: 1px solid var(--line); background: #fff; }
     .filters-title { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
     .filters-title h3 { margin: 0; color: var(--forest); font: 800 13px var(--head); }
     .text-button { padding: 0; border: 0; background: none; color: var(--deep); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
@@ -114,6 +115,7 @@
     .budget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .budget-field span { display: block; margin: 0 0 5px; color: #818b83; font-size: 9px; }
     .budget-input { width: 100%; padding: 0 8px; }
+    .results { min-width: 0; }
     .results-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 17px; }
     .results-count { color: var(--muted); font-size: 12px; }
     .results-count strong { color: var(--forest); }
@@ -254,7 +256,8 @@
       .topbar { height: 66px; }
       .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 20px 24px; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; align-items: flex-start; gap: 20px; }
       .nav-links.open { display: flex; }
-      .nav-actions { gap: 14px; }
+      .nav-actions { gap: 8px; }
+      .language-select { max-width: 100px; padding: 0 4px; font-size: 9px; }
       .nav-cta { display: none; }
       .menu-toggle { display: inline-grid; place-items: center; }
       .hero { min-height: 590px; }
@@ -275,8 +278,12 @@
       .discovery-head { align-items: flex-start; flex-direction: column; margin-bottom: 26px; }
       .discovery-head > .button { width: 100%; }
       .discovery-layout { grid-template-columns: 1fr; }
+      .results-top { flex-wrap: wrap; gap: 10px; }
+      .sort-label { min-width: 0; max-width: 100%; }
+      .sort-label select { min-width: 0; max-width: 170px; }
       .filters { position: static; }
-      .filters-content { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+      .filters-content { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 14px; }
+      .filter-group { min-width: 0; }
       .filters-title { margin-bottom: 0; }
       .filter-group { padding: 14px 0; }
       .filter-group:nth-child(odd) { padding-left: 0; }
@@ -308,6 +315,10 @@
       .assistant-launcher { right: 14px; bottom: 14px; }
       .assistant-panel { right: 14px; bottom: 72px; height: min(570px, calc(100dvh - 90px)); }
     }
+    @media (max-width: 360px) {
+      .login { display: none; }
+      .language-select { max-width: 90px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
@@ -315,15 +326,15 @@
 </head>
 <body>
   <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
+    <nav class="nav wrap" aria-label="Main navigation" data-i18n-aria-label="nav.label">
       <a class="brand" href="#" aria-label="BEANFIND home">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.7c4.3 0 7.3 2.8 7.3 7.1s-3 7.5-7.3 7.5S2.7 14.1 2.7 9.8 5.7 2.7 10 2.7Z" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 4.7c-4.1 2-6.2 6.1-6.4 10.1" stroke="currentColor" stroke-width="1.3"/></svg></span>
         BEANFIND
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="#discover">Discover Beans</a><a href="#how">How It Works</a><a href="#purpose">Our Purpose</a>
+        <a href="#discover" data-i18n="nav.discover">Discover Beans</a><a href="#how" data-i18n="nav.how">How It Works</a><a href="#purpose" data-i18n="nav.purpose">Our Purpose</a>
       </div>
-      <div class="nav-actions"><button class="login" id="login-button" type="button">Log In</button><a class="button nav-cta" href="#discover">Find your match <span class="arrow">↗</span></a><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+      <div class="nav-actions"><label class="sr-only" for="language-select" data-i18n="language.label">Choose language</label><select class="language-select" id="language-select" aria-label="Choose language" data-i18n-aria-label="language.label"><option value="en" data-i18n="language.english">English</option><option value="id" data-i18n="language.indonesian">Bahasa Indonesia</option></select><button class="login" id="login-button" type="button" data-i18n="nav.login">Log In</button><a class="button nav-cta" href="#discover"><span data-i18n="nav.find">Find your match</span> <span class="arrow">↗</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" data-i18n-aria-label="nav.menu" aria-expanded="false">☰</button></div>
     </nav>
   </header>
 
@@ -332,25 +343,25 @@
       <div class="hero-photo"></div><div id="vanta-net" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow">A better way to source Indonesian coffee</div>
-          <h1 id="hero-title">Find the beans that fit your <em id="identity">coffee identity.</em></h1>
-          <p>Discover Indonesian green beans based on flavor preferences, roasting compatibility, origin, processing, budget, and supplier location.</p>
-          <div class="hero-actions"><a class="button button-light" href="#discover">Start Matching <span class="arrow">↘</span></a><div class="hero-note"><span>✳</span> From origin to your roastery</div></div>
+          <div class="eyebrow" data-i18n="hero.eyebrow">A better way to source Indonesian coffee</div>
+          <h1 id="hero-title"><span data-i18n="hero.before">Find the beans that fit your </span><em id="identity" data-i18n="hero.identity">coffee identity.</em></h1>
+          <p data-i18n="hero.description">Discover Indonesian green beans based on flavor preferences, roasting compatibility, origin, processing, budget, and supplier location.</p>
+          <div class="hero-actions"><a class="button button-light" href="#discover"><span data-i18n="hero.start">Start Matching</span> <span class="arrow">↘</span></a><div class="hero-note"><span>✳</span> <span data-i18n="hero.note">From origin to your roastery</span></div></div>
         </div>
       </div>
-      <div class="hero-stamp"><span>Rooted in origin<br>made for your craft</span></div>
+      <div class="hero-stamp"><span data-i18n="hero.stamp">Rooted in origin · made for your craft</span></div>
       <div class="hero-index">INDONESIA · 00° 47′ S</div>
     </section>
 
-    <div class="intro-strip"><div class="wrap strip-inner"><p>One archipelago. A world of character.</p><div class="origins"><span>GAYO</span><span>TORAJA</span><span>KINTAMANI</span><span>FLORES</span><span>PAPUA</span></div></div></div>
+    <div class="intro-strip"><div class="wrap strip-inner"><p data-i18n="strip">One archipelago. A world of character.</p><div class="origins"><span>GAYO</span><span>TORAJA</span><span>KINTAMANI</span><span>FLORES</span><span>PAPUA</span></div></div></div>
 
     <section class="how section-pad" id="how">
       <div class="wrap">
-        <div class="section-heading"><div class="eyebrow">A thoughtful way to find your coffee</div><h2>From your palate to the right partner.</h2><p>A simpler path through Indonesia's rich coffee landscape—built around what matters to your cup.</p></div>
+        <div class="section-heading"><div class="eyebrow" data-i18n="how.eyebrow">A thoughtful way to find your coffee</div><h2 data-i18n="how.title">From your palate to the right partner.</h2><p data-i18n="how.description">A simpler path through Indonesia's rich coffee landscape—built around what matters to your cup.</p></div>
         <div class="steps">
-          <article class="step"><div class="step-top"><span>01 — DEFINE</span><span>YOUR PALATE</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="2.5" fill="#f3f0e6"/><circle cx="21" cy="16" r="2.5" fill="#f3f0e6"/><circle cx="15" cy="23" r="2.5" fill="#f3f0e6"/></svg></div><h3>DEFINE</h3><p>Set the taste, roast direction, origin, and budget that feel right for your coffee program.</p></article>
-          <article class="step"><div class="step-top"><span>02 — MATCH</span><span>YOUR CRITERIA</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="m20 20 6 6M10 14h8M14 10v8"/></svg></div><h3>MATCH</h3><p>Explore a considered shortlist, ranked by flavor fit, roasting compatibility, and more.</p></article>
-          <article class="step"><div class="step-top"><span>03 — CONNECT</span><span>YOUR SUPPLIER</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M5 26V13l11-7 11 7v13H5Z"/><path d="M12 26v-8h8v8M10 13h.1M16 13h.1M22 13h.1"/></svg></div><h3>CONNECT</h3><p>Compare trusted suppliers, see where they fulfill from, and ask for a sample.</p></article>
+          <article class="step"><div class="step-top"><span data-i18n="how.define.step">01 — DEFINE</span><span data-i18n="how.define.label">YOUR PALATE</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/><circle cx="12" cy="9" r="2.5" fill="#f3f0e6"/><circle cx="21" cy="16" r="2.5" fill="#f3f0e6"/><circle cx="15" cy="23" r="2.5" fill="#f3f0e6"/></svg></div><h3 data-i18n="how.define.title">DEFINE</h3><p data-i18n="how.define.description">Set the taste, roast direction, origin, and budget that feel right for your coffee program.</p></article>
+          <article class="step"><div class="step-top"><span data-i18n="how.match.step">02 — MATCH</span><span data-i18n="how.match.label">YOUR CRITERIA</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="m20 20 6 6M10 14h8M14 10v8"/></svg></div><h3 data-i18n="how.match.title">MATCH</h3><p data-i18n="how.match.description">Explore a considered shortlist, ranked by flavor fit, roasting compatibility, and more.</p></article>
+          <article class="step"><div class="step-top"><span data-i18n="how.connect.step">03 — CONNECT</span><span data-i18n="how.connect.label">YOUR SUPPLIER</span></div><div class="step-visual"><svg viewBox="0 0 32 32"><path d="M5 26V13l11-7 11 7v13H5Z"/><path d="M12 26v-8h8v8M10 13h.1M16 13h.1M22 13h.1"/></svg></div><h3 data-i18n="how.connect.title">CONNECT</h3><p data-i18n="how.connect.description">Compare trusted suppliers, see where they fulfill from, and ask for a sample.</p></article>
         </div>
       </div>
     </section>
@@ -358,29 +369,29 @@
     <section class="discovery section-pad" id="discover">
       <div class="wrap">
         <div class="discovery-head">
-          <div class="section-heading"><div class="eyebrow">Your next great coffee starts here</div><h2>Discover your green.</h2><p>Tell us what you are looking for. We'll bring the most promising Indonesian lots to the surface.</p></div>
-          <p class="search-status" style="margin:0">Set your preferences, then confirm to see your matches.</p>
+          <div class="section-heading"><div class="eyebrow" data-i18n="discover.eyebrow">Your next great coffee starts here</div><h2 data-i18n="discover.title">Discover your green.</h2><p data-i18n="discover.description">Tell us what you are looking for. We'll bring the most promising Indonesian lots to the surface.</p></div>
+          <p class="search-status" style="margin:0" data-i18n="discover.before">Set your preferences, then confirm to see your matches.</p>
         </div>
         <div class="discovery-layout">
-          <aside class="filters" aria-label="Green coffee filters">
-            <div class="filters-title"><h3>Refine your match</h3><button class="text-button" id="reset-button">Reset all</button></div>
+          <aside class="filters" aria-label="Green coffee filters" data-i18n-aria-label="filter.filters-label">
+            <div class="filters-title"><h3 data-i18n="filter.title">Refine your match</h3><button class="text-button" id="reset-button" data-i18n="filter.reset">Reset all</button></div>
             <div class="filters-content">
-              <div class="filter-group"><span class="filter-label">Roast compatibility</span><span class="filter-hint">Your desired roast outcome, not a bean attribute.</span><div class="chips" data-filter="roast" data-mode="single"><button class="chip" aria-pressed="false">Low</button><button class="chip" aria-pressed="false">Medium Low</button><button class="chip" aria-pressed="true">Medium</button><button class="chip" aria-pressed="false">Medium Dark</button><button class="chip" aria-pressed="false">Dark</button></div></div>
-              <div class="filter-group"><span class="filter-label">Taste profile</span><div class="chips" data-filter="taste"><button class="chip" aria-pressed="false">Sweet</button><button class="chip" aria-pressed="false">Acidity</button><button class="chip" aria-pressed="false">Bitter</button><button class="chip" aria-pressed="false">Full Body</button><button class="chip" aria-pressed="false">Balanced</button></div><div class="custom-row"><label class="sr-only" for="custom-taste">Add a custom taste</label><input id="custom-taste" placeholder="Add a taste…"><button data-add="taste" aria-label="Add custom taste">+</button></div><div class="chips custom-chips" data-custom="taste"></div></div>
-              <div class="filter-group"><span class="filter-label">Flavor notes</span><div class="chips" data-filter="flavor"><button class="chip" aria-pressed="false">Blueberry</button><button class="chip" aria-pressed="false">Strawberry</button><button class="chip" aria-pressed="false">Chocolate</button><button class="chip" aria-pressed="false">Caramel</button><button class="chip" aria-pressed="false">Citrus</button><button class="chip" aria-pressed="false">Floral</button><button class="chip" aria-pressed="false">Nutty</button><button class="chip" aria-pressed="false">Vanilla</button><button class="chip" aria-pressed="false">Tropical Fruit</button><button class="chip" aria-pressed="false">Tea-like</button></div><div class="custom-row"><label class="sr-only" for="custom-flavor">Add a custom flavor note</label><input id="custom-flavor" placeholder="Add a flavor…"><button data-add="flavor" aria-label="Add custom flavor note">+</button></div><div class="chips custom-chips" data-custom="flavor"></div></div>
-              <div class="filter-group"><label class="filter-label" for="origin-select">Coffee origin</label><select class="select" id="origin-select"><option value="">All Indonesian origins</option><option>Aceh</option><option>Bali</option><option>Bengkulu</option><option>Central Java</option><option>East Java</option><option>Flores</option><option>Jambi</option><option>Lampung</option><option>Papua</option><option>Riau</option><option>South Sumatra</option><option>Sulawesi</option><option>West Java</option></select></div>
-              <div class="filter-group"><label class="filter-label" for="process-select">Processing method</label><select class="select" id="process-select"><option value="">All methods</option><option>Washed</option><option>Full Washed</option><option>Semi Washed</option><option>Natural</option><option>Wine</option><option>Honey</option><option>Anaerobic</option><option>Wet Hulled</option></select></div>
-              <div class="filter-group"><label class="filter-label" for="variety-select">Coffee variety</label><select class="select" id="variety-select"><option value="">All varieties</option><option>Arabica</option><option>Robusta</option><option>Liberica</option><option>Excelsa</option></select></div>
-              <div class="filter-group"><span class="filter-label">Budget / kg (IDR)</span><div class="budget-row"><label class="budget-field"><span>Minimum</span><input class="budget-input" id="budget-min" type="number" min="0" step="10000" placeholder="Rp. 0"></label><label class="budget-field"><span>Maximum</span><input class="budget-input" id="budget-max" type="number" min="0" step="10000" placeholder="No limit"></label></div></div>
-              <div class="filter-group"><label class="filter-label" for="city-select">Supplier fulfillment location</label><span class="filter-hint">Supplier warehouse—not the coffee's growing origin.</span><select class="select" id="city-select"><option value="">All Indonesia</option><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Bali</option><option>Medan</option><option>Makassar</option><option>Palembang</option><option>Yogyakarta</option><option>Use my location</option></select><div style="height:9px"></div><label class="filter-label" for="distance-select">Maximum distance</label><select class="select" id="distance-select"><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option><option value="all" selected>All Indonesia</option></select><button class="button confirm-search" id="confirm-search" type="button">Confirm preferences &amp; search <span class="arrow">↗</span></button></div>
+              <div class="filter-group"><span class="filter-label" data-i18n="filter.roast">Roast compatibility</span><span class="filter-hint" data-i18n="filter.roast-hint">Your desired roast outcome, not a bean attribute.</span><div class="chips" data-filter="roast" data-mode="single"><button class="chip" data-value="Low" data-i18n="filter.roast-low" aria-pressed="false">Low</button><button class="chip" data-value="Medium Low" data-i18n="filter.roast-medium-low" aria-pressed="false">Medium Low</button><button class="chip" data-value="Medium" data-i18n="filter.roast-medium" aria-pressed="true">Medium</button><button class="chip" data-value="Medium Dark" data-i18n="filter.roast-medium-dark" aria-pressed="false">Medium Dark</button><button class="chip" data-value="Dark" data-i18n="filter.roast-dark" aria-pressed="false">Dark</button></div></div>
+              <div class="filter-group"><span class="filter-label" data-i18n="filter.taste">Taste profile</span><div class="chips" data-filter="taste"><button class="chip" data-value="Sweet" data-i18n="filter.taste-sweet" aria-pressed="false">Sweet</button><button class="chip" data-value="Acidity" data-i18n="filter.taste-acidity" aria-pressed="false">Acidity</button><button class="chip" data-value="Bitter" data-i18n="filter.taste-bitter" aria-pressed="false">Bitter</button><button class="chip" data-value="Full Body" data-i18n="filter.taste-body" aria-pressed="false">Full Body</button><button class="chip" data-value="Balanced" data-i18n="filter.taste-balanced" aria-pressed="false">Balanced</button></div><div class="custom-row"><label class="sr-only" for="custom-taste" data-i18n="filter.add-taste">Add a custom taste</label>              <input id="custom-taste" data-i18n-placeholder="filter.taste-placeholder" placeholder="Add a taste…"><button data-add="taste" aria-label="Add custom taste" data-i18n-aria-label="filter.add-taste">+</button></div><div class="chips custom-chips" data-custom="taste"></div></div>
+              <div class="filter-group"><span class="filter-label" data-i18n="filter.flavor">Flavor notes</span><div class="chips" data-filter="flavor"><button class="chip" data-value="Blueberry" data-i18n="filter.flavor-blueberry" aria-pressed="false">Blueberry</button><button class="chip" data-value="Strawberry" data-i18n="filter.flavor-strawberry" aria-pressed="false">Strawberry</button><button class="chip" data-value="Chocolate" data-i18n="filter.flavor-chocolate" aria-pressed="false">Chocolate</button><button class="chip" data-value="Caramel" data-i18n="filter.flavor-caramel" aria-pressed="false">Caramel</button><button class="chip" data-value="Citrus" data-i18n="filter.flavor-citrus" aria-pressed="false">Citrus</button><button class="chip" data-value="Floral" data-i18n="filter.flavor-floral" aria-pressed="false">Floral</button><button class="chip" data-value="Nutty" data-i18n="filter.flavor-nutty" aria-pressed="false">Nutty</button><button class="chip" data-value="Vanilla" data-i18n="filter.flavor-vanilla" aria-pressed="false">Vanilla</button><button class="chip" data-value="Tropical Fruit" data-i18n="filter.flavor-tropical" aria-pressed="false">Tropical Fruit</button><button class="chip" data-value="Tea-like" data-i18n="filter.flavor-tea" aria-pressed="false">Tea-like</button></div><div class="custom-row"><label class="sr-only" for="custom-flavor" data-i18n="filter.add-flavor">Add a custom flavor note</label><input id="custom-flavor" data-i18n-placeholder="filter.flavor-placeholder" placeholder="Add a flavor…"><button data-add="flavor" aria-label="Add custom flavor note" data-i18n-aria-label="filter.add-flavor">+</button></div><div class="chips custom-chips" data-custom="flavor"></div></div>
+              <div class="filter-group"><label class="filter-label" for="origin-select" data-i18n="filter.origin">Coffee origin</label><select class="select" id="origin-select"><option value="" data-i18n="filter.all-origins">All Indonesian origins</option><option value="Aceh" data-i18n="filter.origin-aceh">Aceh</option><option value="Bali" data-i18n="filter.origin-bali">Bali</option><option value="Bengkulu" data-i18n="filter.origin-bengkulu">Bengkulu</option><option value="Central Java" data-i18n="filter.origin-central-java">Central Java</option><option value="East Java" data-i18n="filter.origin-east-java">East Java</option><option value="Flores" data-i18n="filter.origin-flores">Flores</option><option value="Jambi" data-i18n="filter.origin-jambi">Jambi</option><option value="Lampung" data-i18n="filter.origin-lampung">Lampung</option><option value="Papua" data-i18n="filter.origin-papua">Papua</option><option value="Riau" data-i18n="filter.origin-riau">Riau</option><option value="South Sumatra" data-i18n="filter.origin-south-sumatra">South Sumatra</option><option value="Sulawesi" data-i18n="filter.origin-sulawesi">Sulawesi</option><option value="West Java" data-i18n="filter.origin-west-java">West Java</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="process-select" data-i18n="filter.process">Processing method</label><select class="select" id="process-select"><option value="" data-i18n="filter.all-processes">All methods</option><option value="Washed" data-i18n="filter.process-washed">Washed</option><option value="Full Washed" data-i18n="filter.process-full-washed">Full Washed</option><option value="Semi Washed" data-i18n="filter.process-semi-washed">Semi Washed</option><option value="Natural" data-i18n="filter.process-natural">Natural</option><option value="Wine" data-i18n="filter.process-wine">Wine</option><option value="Honey" data-i18n="filter.process-honey">Honey</option><option value="Anaerobic" data-i18n="filter.process-anaerobic">Anaerobic</option><option value="Wet Hulled" data-i18n="filter.process-wet-hulled">Wet Hulled</option></select></div>
+              <div class="filter-group"><label class="filter-label" for="variety-select" data-i18n="filter.variety">Coffee variety</label><select class="select" id="variety-select"><option value="" data-i18n="filter.all-varieties">All varieties</option><option>Arabica</option><option>Robusta</option><option>Liberica</option><option>Excelsa</option></select></div>
+              <div class="filter-group"><span class="filter-label" data-i18n="filter.budget">Budget / kg (IDR)</span><div class="budget-row"><label class="budget-field"><span data-i18n="filter.minimum">Minimum</span><input class="budget-input" id="budget-min" type="number" min="0" step="10000" placeholder="Rp. 0"></label><label class="budget-field"><span data-i18n="filter.maximum">Maximum</span><input class="budget-input" id="budget-max" type="number" min="0" step="10000" data-i18n-placeholder="filter.no-limit" placeholder="No limit"></label></div></div>
+              <div class="filter-group"><label class="filter-label" for="city-select" data-i18n="filter.location">Supplier fulfillment location</label><span class="filter-hint" data-i18n="filter.location-hint">Supplier warehouse—not the coffee's growing origin.</span><select class="select" id="city-select"><option value="" data-i18n="filter.all-indonesia">All Indonesia</option><option value="Jakarta">Jakarta</option><option value="Bandung">Bandung</option><option value="Surabaya">Surabaya</option><option value="Bali">Bali</option><option value="Medan">Medan</option><option value="Makassar">Makassar</option><option value="Palembang">Palembang</option><option value="Yogyakarta">Yogyakarta</option><option value="Use my location" data-i18n="filter.use-location">Use my location</option></select><div style="height:9px"></div><label class="filter-label" for="distance-select" data-i18n="filter.distance">Maximum distance</label><select class="select" id="distance-select"><option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option><option value="all" selected data-i18n="filter.all-indonesia">All Indonesia</option></select><button class="button confirm-search" id="confirm-search" type="button"><span data-i18n="search.confirm">Confirm preferences &amp; search</span> <span class="arrow">↗</span></button></div>
             </div>
           </aside>
           <div class="results">
-            <div class="results-top"><div class="results-count" id="results-count" aria-live="polite"></div><label class="sort-label">Sort by <select id="sort-select"><option value="match">Best match</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
-            <p class="search-status" id="search-status" role="status" aria-live="polite">Set your preferences, then confirm to search the catalog.</p>
+            <div class="results-top"><div class="results-count" id="results-count" aria-live="polite"></div><label class="sort-label"><span data-i18n="sort.label">Sort by</span><select id="sort-select"><option value="match" data-i18n="sort.match">Best match</option><option value="price-low" data-i18n="sort.price-low">Price: low to high</option><option value="price-high" data-i18n="sort.price-high">Price: high to low</option></select></label></div>
+            <p class="search-status" id="search-status" role="status" aria-live="polite" data-i18n="search.before">Set your preferences, then confirm to search the 20-bean catalog.</p>
             <div class="products" id="products"></div>
             <nav class="pagination" id="pagination" aria-label="Bean results pages"></nav>
-            <p class="search-status">Illustrative demo catalog: supplier, price, and stock details are fictional sample data.</p>
+            <p class="search-status" data-i18n="search.demo">Illustrative demo catalog: supplier, price, and stock details are fictional sample data.</p>
           </div>
         </div>
       </div>
@@ -388,7 +399,7 @@
 
     <section class="purpose" id="purpose">
       <div class="wrap purpose-grid">
-        <div><div class="eyebrow">Our purpose</div><h2>Good coffee begins with a <em>closer connection.</em></h2><p class="purpose-copy">Indonesia's coffee is as varied as its islands. BEANFIND makes that diversity easier to navigate—helping coffee shops find the right green beans and helping local suppliers reach the people who will bring each lot to life.</p><p class="purpose-copy">Less guesswork between harvest and roastery. More meaningful relationships, one thoughtful match at a time.</p><div class="purpose-points"><div class="purpose-point"><strong>Origin-led</strong><span>Rooted in Indonesia</span></div><div class="purpose-point"><strong>Buyer-focused</strong><span>Built around your cup</span></div><div class="purpose-point"><strong>People-first</strong><span>Closer supplier ties</span></div></div></div>
+        <div><div class="eyebrow" data-i18n="purpose.eyebrow">Our purpose</div><h2><span data-i18n="purpose.title-before">Good coffee begins with a </span><em data-i18n="purpose.title-emphasis">closer connection.</em></h2><p class="purpose-copy" data-i18n="purpose.description-one">Indonesia's coffee is as varied as its islands. BEANFIND makes that diversity easier to navigate—helping coffee shops find the right green beans and helping local suppliers reach the people who will bring each lot to life.</p><p class="purpose-copy" data-i18n="purpose.description-two">Less guesswork between harvest and roastery. More meaningful relationships, one thoughtful match at a time.</p><div class="purpose-points"><div class="purpose-point"><strong data-i18n="purpose.origin-led">Origin-led</strong><span data-i18n="purpose.origin-caption">Rooted in Indonesia</span></div><div class="purpose-point"><strong data-i18n="purpose.buyer-led">Buyer-focused</strong><span data-i18n="purpose.buyer-caption">Built around your cup</span></div><div class="purpose-point"><strong data-i18n="purpose.people-first">People-first</strong><span data-i18n="purpose.people-caption">Closer supplier ties</span></div></div></div>
         <div class="botanical" aria-label="Animated botanical coffee branch illustration">
           <svg viewBox="0 0 360 360" role="img" aria-hidden="true">
             <path class="leaf-line" d="M177 332C166 269 180 215 174 163c-4-37-23-73-67-116"/>
@@ -405,50 +416,74 @@
       </div>
     </section>
 
-    <section class="cta-band"><div class="wrap cta-inner"><h2>Find the green coffee that feels like yours.</h2><a class="button" href="#discover">Start matching <span class="arrow">↗</span></a></div></section>
+    <section class="cta-band"><div class="wrap cta-inner"><h2 data-i18n="cta.title">Find the green coffee that feels like yours.</h2><a class="button" href="#discover"><span data-i18n="cta.button">Start matching</span> <span class="arrow">↗</span></a></div></section>
     <section class="wrap support-band" id="support">
       <div class="support-band-inner">
-        <div><div class="eyebrow" style="color:#c8d6bf">Need a hand sourcing?</div><h2>Talk to BEANFIND support.</h2><p>Questions about a bean, supplier, or sample? We’re here to help.</p></div>
-        <div class="support-actions"><a href="https://wa.me/62811243765" target="_blank" rel="noopener">WhatsApp +62-811-243-765 ↗</a><a href="tel:+62811243765">Call support</a></div>
+        <div><div class="eyebrow" style="color:#c8d6bf" data-i18n="support.eyebrow">Need a hand sourcing?</div><h2 data-i18n="support.title">Talk to BEANFIND support.</h2><p data-i18n="support.description">Questions about a bean, supplier, or sample? We’re here to help.</p></div>
+        <div class="support-actions"><a href="https://wa.me/62811243765" target="_blank" rel="noopener"><span data-i18n="support.whatsapp">WhatsApp +62-811-243-765</span> ↗</a><a href="tel:+62811243765" data-i18n="support.call">Call support</a></div>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span> BEANFIND</a><span class="footer-note">A considered connection between Indonesian origins and your coffee identity.</span><span class="footer-note">© <span id="current-year"></span> BEANFIND</span></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span> BEANFIND</a><span class="footer-note" data-i18n="footer.note">A considered connection between Indonesian origins and your coffee identity.</span><span class="footer-note">© <span id="current-year"></span> BEANFIND</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="compare-tray" id="compare-tray" hidden>
     <span id="compare-count">0 beans selected</span>
-    <button id="compare-selected" type="button" disabled>Compare beans</button>
-    <button id="clear-compare" type="button">Clear</button>
+    <button id="compare-selected" type="button" disabled data-i18n="compare.open">Compare beans</button>
+    <button id="clear-compare" type="button" data-i18n="compare.clear">Clear</button>
   </div>
   <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
-    <div class="compare-dialog-head"><div><div class="eyebrow">Side-by-side comparison</div><h2 id="compare-title">Compare your shortlist.</h2></div><button class="compare-close" id="close-compare" type="button" aria-label="Close comparison">×</button></div>
+    <div class="compare-dialog-head"><div><div class="eyebrow" data-i18n="compare.eyebrow">Side-by-side comparison</div><h2 id="compare-title" data-i18n="compare.title">Compare your shortlist.</h2></div><button class="compare-close" id="close-compare" type="button" aria-label="Close comparison" data-i18n-aria-label="compare.close">×</button></div>
     <div class="compare-table-wrap" id="compare-table-wrap"></div>
   </dialog>
-  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog"><span class="assistant-dot" aria-hidden="true"></span> Ask BEANFIND AI</button>
+  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog"><span class="assistant-dot" aria-hidden="true"></span> <span data-i18n="assistant.launcher">Ask BEANFIND AI</span></button>
   <dialog class="assistant-panel" id="assistant-dialog" aria-labelledby="assistant-title">
     <div class="assistant-head">
-      <div class="assistant-head-title"><span class="assistant-avatar" aria-hidden="true">✳</span><div><h2 id="assistant-title">Your coffee sourcing companion</h2><div class="assistant-mode" id="assistant-mode">Demo assistant · sample catalog guidance</div></div></div>
-      <button class="assistant-close" id="assistant-close" type="button" aria-label="Close assistant">×</button>
+      <div class="assistant-head-title"><span class="assistant-avatar" aria-hidden="true">✳</span><div><h2 id="assistant-title" data-i18n="assistant.title">Your coffee sourcing companion</h2><div class="assistant-mode" id="assistant-mode" data-i18n="assistant.mode-demo">Demo assistant · sample catalog guidance</div></div></div>
+      <button class="assistant-close" id="assistant-close" type="button" aria-label="Close assistant" data-i18n-aria-label="assistant.close">×</button>
     </div>
     <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
-      <div class="chat-message chat-assistant">Not sure which bean fits? Tell me about the cup you want, what you brew, or what you'd like to understand. I can suggest beans from this catalog and explain your options.</div>
+      <div class="chat-message chat-assistant" data-i18n="assistant.welcome">Not sure which bean fits? Tell me about the cup you want, what you brew, or what you'd like to understand. I can suggest beans from this catalog and explain your options.</div>
     </div>
-    <div class="assistant-suggestions" id="assistant-suggestions" aria-label="Example questions">
-      <button type="button">Sweet and chocolatey for espresso</button>
-      <button type="button">Washed or natural processing?</button>
-      <button type="button">Recommend a balanced bean</button>
+    <div class="assistant-suggestions" id="assistant-suggestions" aria-label="Example questions" data-i18n-aria-label="assistant.suggestions">
+      <button type="button" data-i18n="assistant.prompt.taste">Sweet and chocolatey for espresso</button>
+      <button type="button" data-i18n="assistant.prompt.process">Washed or natural processing?</button>
+      <button type="button" data-i18n="assistant.prompt.balanced">Recommend a balanced bean</button>
     </div>
     <form class="assistant-form" id="assistant-form">
-      <label class="sr-only" for="assistant-input">Ask about coffee or bean recommendations</label>
-      <input id="assistant-input" name="message" maxlength="500" placeholder="Ask about coffee or sourcing…" autocomplete="off" required>
-      <button id="assistant-send" type="submit" aria-label="Send message">↗</button>
+      <label class="sr-only" for="assistant-input" data-i18n="assistant.input-label">Ask about coffee or bean recommendations</label>
+      <input id="assistant-input" name="message" maxlength="500" data-i18n-placeholder="assistant.placeholder" placeholder="Ask about coffee or sourcing…" autocomplete="off" required>
+      <button id="assistant-send" type="submit" aria-label="Send message" data-i18n-aria-label="assistant.send">↗</button>
     </form>
-    <p class="assistant-note" id="assistant-note">Demo mode: responses use local catalog guidance, not a live AI model. Don't share sensitive information. Never put API keys in this page.</p>
+    <p class="assistant-note" id="assistant-note" data-i18n="assistant.note-demo">Demo mode: responses use local catalog guidance, not a live AI model. Don't share sensitive information. Never put API keys in this page.</p>
   </dialog>
 
+  <script src="beanfind-i18n.js"></script>
   <script src="beanfind-20-fake-beans.js"></script>
   <script>
     (() => {
+      const i18n = window.BeanfindI18n;
+      const t = (key, values) => i18n.t(key, values);
+      const coffeeTermKey = {
+        Low: "filter.roast-low", "Medium Low": "filter.roast-medium-low", Medium: "filter.roast-medium",
+        "Medium Dark": "filter.roast-medium-dark", Dark: "filter.roast-dark", Sweet: "filter.taste-sweet",
+        Acidity: "filter.taste-acidity", Bitter: "filter.taste-bitter", "Full Body": "filter.taste-body",
+        "Full body": "filter.taste-body", Balanced: "filter.taste-balanced", Blueberry: "filter.flavor-blueberry",
+        Strawberry: "filter.flavor-strawberry", Chocolate: "filter.flavor-chocolate", Caramel: "filter.flavor-caramel",
+        Citrus: "filter.flavor-citrus", Floral: "filter.flavor-floral", Nutty: "filter.flavor-nutty",
+        Vanilla: "filter.flavor-vanilla", "Tropical Fruit": "filter.flavor-tropical",
+        "Tropical fruit": "filter.flavor-tropical", "Tea-like": "filter.flavor-tea",
+        "Dried fruit": "filter.flavor-dried-fruit", Jackfruit: "filter.flavor-jackfruit",
+        Orange: "filter.flavor-orange", Spice: "filter.flavor-spice",
+        Tamarind: "filter.flavor-tamarind", Tobacco: "filter.flavor-tobacco",
+        "Wine-like": "filter.flavor-wine",
+        Washed: "filter.process-washed", "Full Washed": "filter.process-full-washed",
+        "Semi Washed": "filter.process-semi-washed", Natural: "filter.process-natural",
+        Wine: "filter.process-wine", Honey: "filter.process-honey",
+        Anaerobic: "filter.process-anaerobic", "Wet Hulled": "filter.process-wet-hulled",
+        "Central Java": "filter.origin-central-java", "East Java": "filter.origin-east-java",
+        "South Sumatra": "filter.origin-south-sumatra", "West Java": "filter.origin-west-java"
+      };
+      const localizedTerm = value => coffeeTermKey[value] ? t(coffeeTermKey[value]) : value;
       const products = window.BEANFIND_BEAN_CATALOG.map(bean => ({
         ...bean,
         flavor: bean.notes,
@@ -461,7 +496,7 @@
         Bali: [-8.6705, 115.2126], Medan: [3.5952, 98.6722], Makassar: [-5.1477, 119.4327],
         Palembang: [-2.9761, 104.7754], Yogyakarta: [-7.7956, 110.3695]
       };
-      const state = { taste: [], flavor: [], roast: ["Medium"], city: "", maxDistance: "all", userCoordinates: null, page: 1, hasSearched: false, appliedCriteria: null };
+      const state = { taste: [], flavor: [], roast: ["Medium"], city: "", maxDistance: "all", userCoordinates: null, page: 1, hasSearched: false, needsConfirmation: false, appliedCriteria: null };
       const pageSize = 6;
       const compareIds = new Set();
       const byId = id => document.getElementById(id);
@@ -473,7 +508,7 @@
         const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
         return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
       };
-      const selected = type => [...document.querySelectorAll(`[data-filter="${type}"] .chip[aria-pressed="true"]`)].map(el => el.textContent.trim());
+      const selected = type => [...document.querySelectorAll(`[data-filter="${type}"] .chip[aria-pressed="true"]`)].map(el => el.dataset.value || el.textContent.trim());
       const customSelected = type => [...document.querySelectorAll(`[data-custom="${type}"] .chip`)].map(el => el.dataset.value);
       const overlaps = (a, b) => a.some(item => b.some(other => item.toLowerCase() === other.toLowerCase()));
       const captureCriteria = () => ({
@@ -544,31 +579,31 @@
           locationScore: Math.round(score.locationScore * 100),
           distance: score.distance === null ? null : Math.round(score.distance)
         };
-        return `bean-detail.html?bean=${encodeURIComponent(JSON.stringify(bean))}`;
+        return `bean-detail.html?bean=${encodeURIComponent(JSON.stringify(bean))}&lang=${encodeURIComponent(i18n.getLanguage())}`;
       };
       const renderCompareTray = () => {
         const count = compareIds.size;
         byId("compare-tray").hidden = count === 0;
-        byId("compare-count").textContent = `${count} bean${count === 1 ? "" : "s"} selected`;
+        byId("compare-count").textContent = t(count === 1 ? "compare.count-one" : "compare.count-many", { count });
         byId("compare-selected").disabled = count < 2;
       };
       const openComparison = () => {
         const chosen = [...compareIds].map(id => products.find(product => product.id === id)).filter(Boolean);
         const fields = [
-          ["Match score", product => `${Math.round(scoreProduct(product).finalScore)}%`],
-          ["Coffee origin", product => `${product.origin} · ${product.region}`],
-          ["Variety", product => product.variety],
-          ["Processing", product => product.process],
-          ["Roast compatibility", product => product.roast.join(", ")],
-          ["Taste profile", product => product.taste.join(", ")],
-          ["Flavor notes", product => product.flavor.join(", ")],
-          ["Supplier", product => product.supplier],
-          ["Fulfillment location", product => product.city],
-          ["Price / kg", product => formatRupiah(product.price)],
-          ["Available stock", product => `${product.stockKg} kg`]
+          [t("compare.match-score"), product => `${Math.round(scoreProduct(product).finalScore)}%`],
+          [t("compare.origin"), product => `${localizedTerm(product.origin)} · ${localizedTerm(product.region.split(",")[0])}`],
+          [t("compare.variety"), product => product.variety],
+          [t("compare.process"), product => localizedTerm(product.process)],
+          [t("compare.roast"), product => product.roast.map(localizedTerm).join(", ")],
+          [t("compare.taste"), product => product.taste.map(localizedTerm).join(", ")],
+          [t("compare.flavor"), product => product.flavor.map(localizedTerm).join(", ")],
+          [t("compare.supplier"), product => product.supplier],
+          [t("compare.fulfillment"), product => localizedTerm(product.city)],
+          [t("compare.price"), product => formatRupiah(product.price)],
+          [t("compare.stock"), product => t("results.stock-value", { stock: product.stockKg })]
         ];
-        byId("compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>Criteria</th>${chosen.map(product => `<th>${escapeHtml(product.name)}</th>`).join("")}</tr></thead><tbody>${fields.map(([label, value]) => `<tr><td>${escapeHtml(label)}</td>${chosen.map(product => `<td>${escapeHtml(value(product))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-        byId("compare-dialog").showModal();
+        byId("compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>${escapeHtml(t("compare.criteria"))}</th>${chosen.map(product => `<th>${escapeHtml(product.name)}</th>`).join("")}</tr></thead><tbody>${fields.map(([label, value]) => `<tr><td>${escapeHtml(label)}</td>${chosen.map(product => `<td>${escapeHtml(value(product))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        if (!byId("compare-dialog").open) byId("compare-dialog").showModal();
       };
       const showToast = message => {
         const toast = byId("toast");
@@ -581,21 +616,31 @@
         const text = message.toLowerCase();
         const findTerms = (terms, aliases) => terms.filter(term => aliases[term].some(alias => text.includes(alias)));
         const tasteTerms = findTerms(["Sweet", "Acidity", "Bitter", "Full Body", "Balanced"], {
-          Sweet: ["sweet", "sweetness", "mellow"], Acidity: ["acidity", "acidic", "bright", "brightness"],
-          Bitter: ["bitter", "bitterness"], "Full Body": ["full body", "full-bodied", "heavy body", "body"],
-          Balanced: ["balanced", "balance", "well-rounded"]
+          Sweet: ["sweet", "sweetness", "mellow", "manis"], Acidity: ["acidity", "acidic", "bright", "brightness", "asam"],
+          Bitter: ["bitter", "bitterness", "pahit"], "Full Body": ["full body", "full-bodied", "heavy body", "body", "body tebal"],
+          Balanced: ["balanced", "balance", "well-rounded", "seimbang"]
         });
-        const flavorTerms = findTerms(["Blueberry", "Strawberry", "Chocolate", "Caramel", "Citrus", "Floral", "Nutty", "Vanilla", "Tropical Fruit", "Tea-like"], {
-          Blueberry: ["blueberry", "berry"], Strawberry: ["strawberry"], Chocolate: ["chocolate", "cocoa", "cacao"],
-          Caramel: ["caramel", "toffee"], Citrus: ["citrus", "orange", "lemon"], Floral: ["floral", "florals", "jasmine"],
-          Nutty: ["nutty", "nut"], Vanilla: ["vanilla"], "Tropical Fruit": ["tropical fruit", "tropical", "fruity", "fruit-forward"],
-          "Tea-like": ["tea-like", "tea like", "tea"]
+        const flavorTerms = findTerms(["Blueberry", "Strawberry", "Chocolate", "Caramel", "Citrus", "Floral", "Nutty", "Vanilla", "Tropical fruit", "Tea-like", "Dried fruit", "Jackfruit", "Orange", "Spice", "Tamarind", "Tobacco", "Wine-like"], {
+          Blueberry: ["blueberry", "beri"], Strawberry: ["strawberry", "stroberi"], Chocolate: ["chocolate", "cocoa", "cacao", "cokelat"],
+          Caramel: ["caramel", "toffee", "karamel"], Citrus: ["citrus", "lemon", "jeruk sitrus"], Floral: ["floral", "florals", "jasmine"],
+          Nutty: ["nutty", "nut", "kacang"], Vanilla: ["vanilla", "vanila"], "Tropical fruit": ["tropical fruit", "tropical", "fruity", "fruit-forward", "buah tropis"],
+          "Tea-like": ["tea-like", "tea like", "tea", "seperti teh"], "Dried fruit": ["dried fruit", "buah kering"],
+          Jackfruit: ["jackfruit", "nangka"], Orange: ["orange", "jeruk"], Spice: ["spice", "spicy", "rempah"],
+          Tamarind: ["tamarind", "asam jawa"], Tobacco: ["tobacco", "tembakau"], "Wine-like": ["wine-like", "wine like", "seperti wine"]
         });
-        const processTerms = ["Full Washed", "Semi Washed", "Wet Hulled", "Washed", "Natural", "Wine", "Honey", "Anaerobic"].filter(method => text.includes(method.toLowerCase()));
-        const roastTerms = ["Medium Dark", "Medium Low", "Dark", "Low", "Medium"].filter(profile => text.includes(profile.toLowerCase()));
-        const varietyTerms = ["Arabica", "Robusta", "Liberica", "Excelsa"].filter(variety => text.includes(variety.toLowerCase()));
+        const processAliases = { "Full Washed": ["full washed"], "Semi Washed": ["semi washed"], "Wet Hulled": ["wet hulled", "giling basah"], Washed: ["washed"], Natural: ["natural"], Wine: ["wine"], Honey: ["honey"], Anaerobic: ["anaerobic", "anaerobik"] };
+        const processTerms = Object.keys(processAliases).filter(method => processAliases[method].some(alias => text.includes(alias)));
+        const roastAliases = { "Medium Dark": ["medium dark", "agak gelap"], "Medium Low": ["medium low", "agak ringan"], Dark: ["dark", "gelap"], Low: ["low", "ringan"], Medium: ["medium", "sedang"] };
+        const roastTerms = Object.keys(roastAliases).filter(profile => roastAliases[profile].some(alias => text.includes(alias)));
+        const varietyAliases = { Arabica: ["arabica", "arabika"], Robusta: ["robusta"], Liberica: ["liberica"], Excelsa: ["excelsa"] };
+        const varietyTerms = Object.keys(varietyAliases).filter(variety => varietyAliases[variety].some(alias => text.includes(alias)));
+        const originAliases = {
+          Aceh: ["gayo"], Bali: ["kintamani"], Sulawesi: ["toraja"],
+          "Central Java": ["jawa tengah"], "East Java": ["jawa timur"],
+          "South Sumatra": ["sumatera selatan"], "West Java": ["jawa barat"]
+        };
         const originTerms = [...new Set(products.flatMap(product => [product.origin, product.region.split(",")[0]]))]
-          .filter(origin => origin.length > 3 && text.includes(origin.toLowerCase()));
+          .filter(origin => origin.length > 3 && (text.includes(origin.toLowerCase()) || (originAliases[origin] || []).some(alias => text.includes(alias))));
         if (text.includes("espresso") && !roastTerms.length) roastTerms.push("Medium Dark");
         return { tasteTerms, flavorTerms, processTerms, roastTerms, varietyTerms, originTerms };
       };
@@ -620,21 +665,21 @@
       const getLocalConsultation = (message, candidates) => {
         const { ranked, intent, hasIntent } = getAssistantRecommendations(message, candidates);
         if (!ranked.length) {
-          return { reply: "I couldn't find beans within your current filters. Try widening the budget, location, or origin, and I can look again.", recommendations: [] };
+          return { reply: t("assistant.no-results"), recommendations: [] };
         }
-        const processQuestion = /washed|natural|honey|wet hulled|anaerobic/i.test(message);
+        const processQuestion = /washed|natural|honey|wet hulled|giling basah|anaerobic|anaerobik/i.test(message);
         let opening;
         if (processQuestion && /washed/i.test(message) && /natural/i.test(message)) {
-          opening = "Washed coffees have the fruit removed before drying, which often brings a cleaner, clearer cup. Natural coffees dry with the fruit around the seed, which can bring more fruit-forward character and body. These are tendencies, not guarantees—the lot and its producer matter.";
+          opening = t("assistant.process-washed-natural");
         } else if (processQuestion && /honey/i.test(message)) {
-          opening = "Honey processing leaves some of the fruit mucilage on the seed during drying. It can contribute sweetness and fruit character, but the result varies by producer, drying, and lot. I can compare honey-processed beans in the catalog below.";
-        } else if (processQuestion && /wet hulled/i.test(message)) {
-          opening = "Wet hulling (giling basah) is a processing method associated with many Indonesian coffees. It can contribute a fuller, earthier profile, though the cup depends on the specific lot and producer. Here are some catalog options to explore.";
+          opening = t("assistant.process-honey");
+        } else if (processQuestion && /wet hulled|giling basah/i.test(message)) {
+          opening = t("assistant.process-wet-hulled");
         } else if (hasIntent) {
-          const preferences = [...intent.tasteTerms, ...intent.flavorTerms, ...intent.roastTerms, ...intent.originTerms, ...intent.processTerms, ...intent.varietyTerms];
-          opening = `Based on the preferences I picked up (${preferences.join(", ")}), these are the closest options in the current catalog.`;
+          const preferences = [...intent.tasteTerms, ...intent.flavorTerms, ...intent.roastTerms, ...intent.originTerms, ...intent.processTerms, ...intent.varietyTerms].map(localizedTerm);
+          opening = t("assistant.intent", { preferences: preferences.join(", ") });
         } else {
-          opening = "Here are a few well-matched options from the current catalog. Share a taste, flavor note, brew style, or budget and I can narrow the shortlist.";
+          opening = t("assistant.general");
         }
         const recommendations = ranked.map(({ product, score, fit, intent: signals }) => {
           const reasons = [
@@ -644,7 +689,7 @@
             ...[product.variety].filter(value => signals.varietyTerms.includes(value))
           ];
           const reason = [...new Set(reasons)];
-          return { product, score, fit, reason: reason.length ? `Fits: ${reason.join(", ")}` : `${product.origin} · ${product.process}` };
+          return { product, score, fit, reason: reason.length ? t("assistant.fits", { reasons: reason.map(localizedTerm).join(", ") }) : `${localizedTerm(product.origin)} · ${localizedTerm(product.process)}` };
         });
         return { reply: opening, recommendations };
       };
@@ -692,29 +737,35 @@
         }))
       });
       const markPreferencesChanged = () => {
-        byId("search-status").textContent = state.hasSearched
-          ? "Preferences changed. Results still show your last confirmed search—confirm again to update them."
-          : "Choose your preferences, then confirm to search the 20-bean catalog.";
+        state.needsConfirmation = true;
+        syncSearchLabels();
+      };
+      const syncSearchLabels = () => {
+        byId("search-status").textContent = !state.hasSearched
+          ? t("search.before")
+          : state.needsConfirmation ? t("search.changed") : t("search.applied");
+        const label = state.hasSearched ? t("search.update") : t("search.confirm");
+        byId("confirm-search").querySelector("[data-i18n]").textContent = label;
       };
       const renderPagination = totalPages => {
         const pagination = byId("pagination");
         if (totalPages < 2) { pagination.replaceChildren(); return; }
         const buttons = [
-          `<button class="page-button" type="button" data-page="${state.page - 1}" aria-label="Previous page" ${state.page === 1 ? "disabled" : ""}>←</button>`,
+          `<button class="page-button" type="button" data-page="${state.page - 1}" aria-label="${escapeHtml(t("pagination.previous"))}" ${state.page === 1 ? "disabled" : ""}>←</button>`,
           ...Array.from({ length: totalPages }, (_, index) => {
             const page = index + 1;
-            return `<button class="page-button" type="button" data-page="${page}" aria-label="Page ${page}" ${page === state.page ? 'aria-current="page"' : ""}>${page}</button>`;
+            return `<button class="page-button" type="button" data-page="${page}" aria-label="${escapeHtml(t("pagination.page", { page }))}" ${page === state.page ? 'aria-current="page"' : ""}>${page}</button>`;
           }),
-          `<span class="pagination-label">Page ${state.page} of ${totalPages}</span>`,
-          `<button class="page-button" type="button" data-page="${state.page + 1}" aria-label="Next page" ${state.page === totalPages ? "disabled" : ""}>→</button>`
+          `<span class="pagination-label">${escapeHtml(t("pagination.caption", { page: state.page, pages: totalPages }))}</span>`,
+          `<button class="page-button" type="button" data-page="${state.page + 1}" aria-label="${escapeHtml(t("pagination.next"))}" ${state.page === totalPages ? "disabled" : ""}>→</button>`
         ];
         pagination.innerHTML = buttons.join("");
       };
       const render = () => {
         const container = byId("products");
         if (!state.hasSearched) {
-          byId("results-count").innerHTML = `<strong>${products.length} green coffees</strong> in our catalog`;
-          container.innerHTML = '<div class="empty-state"><strong>Ready when you are.</strong>Set your filters, then confirm your preferences to search the beans.</div>';
+          byId("results-count").textContent = t("results.catalog", { count: products.length });
+          container.innerHTML = `<div class="empty-state"><strong>${escapeHtml(t("results.ready-title"))}</strong>${escapeHtml(t("results.ready-body"))}</div>`;
           byId("pagination").replaceChildren();
           renderCompareTray();
           return;
@@ -722,10 +773,10 @@
         const matching = getCandidates();
         const sort = byId("sort-select").value;
         matching.sort((a, b) => sort === "price-low" ? a.product.price - b.product.price : sort === "price-high" ? b.product.price - a.product.price : b.score.finalScore - a.score.finalScore);
-        byId("results-count").innerHTML = `<strong>${matching.length} green ${matching.length === 1 ? "coffee" : "coffees"}</strong> to explore`;
+        byId("results-count").textContent = t("results.count", { count: matching.length });
         state.page = Math.max(1, Math.min(state.page, Math.ceil(matching.length / pageSize) || 1));
         if (!matching.length) {
-          container.innerHTML = '<div class="empty-state"><strong>No beans found just yet.</strong>Try widening your budget, distance, or origin filters.</div>';
+          container.innerHTML = `<div class="empty-state"><strong>${escapeHtml(t("results.empty-title"))}</strong>${escapeHtml(t("results.empty-body"))}</div>`;
           byId("pagination").replaceChildren();
           renderCompareTray();
           return;
@@ -737,9 +788,9 @@
           const image = product.image.startsWith("https://images.unsplash.com/") ? product.image : "";
           return `
           <article class="product-card">
-            <div class="product-image"><img src="${escapeHtml(image)}" alt="${escapeHtml(product.origin)} green coffee sourcing" loading="lazy"><span class="product-origin-tag">${escapeHtml(product.origin)} · Indonesia</span></div>
-            <div class="product-info"><div class="product-meta"><span class="meta-tag">${escapeHtml(product.variety)}</span><span class="meta-tag">${escapeHtml(product.process)}</span></div><h3><a href="${href}">${escapeHtml(product.name)}</a></h3><p class="supplier">${escapeHtml(product.supplier)}</p><div class="flavors">${product.flavor.slice(0,3).map(note => `<span class="flavor">${escapeHtml(note)}</span>`).join("")}</div><p class="supplier-location">Fulfilled from ${escapeHtml(product.city)} · ${escapeHtml(product.stock)}</p></div>
-            <div class="product-side"><div class="score">${Math.round(score.finalScore)}%<small>match</small></div><div class="price">${formatRupiah(product.price)}<small>per kg · indicative</small></div><a class="sample-button" href="${href}">View details ↗</a><button class="sample-button compare-button" type="button" data-compare="${product.id}" aria-pressed="${isCompared}">${isCompared ? "Selected" : "Compare"}</button></div>
+            <div class="product-image"><img src="${escapeHtml(image)}" alt="${escapeHtml(localizedTerm(product.origin))} green coffee sourcing" loading="lazy"><span class="product-origin-tag">${escapeHtml(localizedTerm(product.origin))} · Indonesia</span></div>
+            <div class="product-info"><div class="product-meta"><span class="meta-tag">${escapeHtml(product.variety)}</span><span class="meta-tag">${escapeHtml(localizedTerm(product.process))}</span></div><h3><a href="${href}">${escapeHtml(product.name)}</a></h3><p class="supplier">${escapeHtml(product.supplier)}</p><div class="flavors">${product.flavor.slice(0,3).map(note => `<span class="flavor">${escapeHtml(localizedTerm(note))}</span>`).join("")}</div><p class="supplier-location">${escapeHtml(t("results.fulfilled", { city: product.city, stock: t("results.stock-value", { stock: product.stockKg }) }))}</p></div>
+            <div class="product-side"><div class="score">${Math.round(score.finalScore)}%<small>${escapeHtml(t("results.match"))}</small></div><div class="price">${formatRupiah(product.price)}<small>${escapeHtml(t("results.per-kg"))}</small></div><a class="sample-button" href="${href}">${escapeHtml(t("results.details"))} ↗</a><button class="sample-button compare-button" type="button" data-compare="${product.id}" aria-pressed="${isCompared}">${escapeHtml(isCompared ? t("results.selected") : t("results.compare"))}</button></div>
           </article>`;
         }).join("");
         renderPagination(Math.ceil(matching.length / pageSize));
@@ -765,7 +816,7 @@
         if (!value) return;
         const customContainer = document.querySelector(`[data-custom="${type}"]`);
         const exists = [...customContainer.querySelectorAll(".chip")].some(chip => chip.dataset.value.toLowerCase() === value.toLowerCase());
-        if (exists) { showToast("That custom preference is already added."); return; }
+        if (exists) { showToast(t("toast.custom-duplicate")); return; }
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "chip custom-chip";
@@ -796,13 +847,13 @@
       byId("city-select").addEventListener("change", event => {
         const city = event.target.value;
         if (city === "Use my location") {
-          if (!navigator.geolocation) { event.target.value = state.city; showToast("Location is not available in this browser."); return; }
+          if (!navigator.geolocation) { event.target.value = state.city; showToast(t("toast.location-unavailable")); return; }
           navigator.geolocation.getCurrentPosition(position => {
             state.userCoordinates = [position.coords.latitude, position.coords.longitude];
             state.city = "My location";
-            showToast("Using your current location for supplier distance.");
+            showToast(t("toast.location-used"));
             markPreferencesChanged();
-          }, () => { event.target.value = state.city; showToast("Location permission was not granted. Choose a city instead."); });
+          }, () => { event.target.value = state.city; showToast(t("toast.location-denied")); });
           return;
         }
         state.userCoordinates = null;
@@ -824,9 +875,9 @@
       byId("confirm-search").addEventListener("click", () => {
         state.appliedCriteria = captureCriteria();
         state.hasSearched = true;
+        state.needsConfirmation = false;
         state.page = 1;
-        byId("search-status").textContent = "Showing results for your confirmed preferences. Change filters and confirm again to update them.";
-        byId("confirm-search").innerHTML = 'Update results <span class="arrow">↗</span>';
+        syncSearchLabels();
         render();
         byId("products").scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -837,7 +888,7 @@
         render();
         byId("products").scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      byId("login-button").addEventListener("click", () => showToast("Account sign-in is not connected in this demo yet."));
+      byId("login-button").addEventListener("click", () => showToast(t("toast.login")));
       byId("products").addEventListener("click", event => {
         const button = event.target.closest("[data-compare]");
         if (!button) return;
@@ -845,7 +896,7 @@
         if (compareIds.has(id)) {
           compareIds.delete(id);
         } else if (compareIds.size >= 3) {
-          showToast("Compare up to 3 beans at a time.");
+          showToast(t("toast.compare-limit"));
           return;
         } else {
           compareIds.add(id);
@@ -858,11 +909,13 @@
       // Set BEANFIND_CONFIG.aiEndpoint before this script to connect a backend returning JSON with a "reply" string.
       const aiConfig = window.BEANFIND_CONFIG || {};
       const aiEndpoint = typeof aiConfig.aiEndpoint === "string" ? aiConfig.aiEndpoint.trim() : "";
-      const conversationHistory = [];
       if (aiEndpoint) {
-        byId("assistant-mode").textContent = "Connected to your configured AI service";
-        byId("assistant-note").textContent = "Your question and selected preferences are sent to the configured BEANFIND backend. Avoid sharing sensitive information.";
+        byId("assistant-mode").dataset.i18n = "assistant.mode-live";
+        byId("assistant-note").dataset.i18n = "assistant.note-live";
+        byId("assistant-mode").textContent = t("assistant.mode-live");
+        byId("assistant-note").textContent = t("assistant.note-live");
       }
+      const conversationHistory = [];
       byId("assistant-launcher").addEventListener("click", () => {
         byId("assistant-dialog").show();
         byId("assistant-input").focus();
@@ -882,7 +935,7 @@
         appendChatMessage(message, "user");
         input.value = "";
         byId("assistant-send").disabled = true;
-        const loadingMessage = appendChatMessage(aiEndpoint ? "Checking your preferences…" : "Looking through the sample catalog…", "assistant");
+        const loadingMessage = appendChatMessage(t(aiEndpoint ? "assistant.loading-live" : "assistant.loading-demo"), "assistant");
         const context = getAssistantContext();
         const localConsultation = getLocalConsultation(message, getCandidates(captureCriteria()));
         try {
@@ -891,11 +944,11 @@
             const response = await fetch(aiEndpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ message, history: conversationHistory.slice(-8), ...context })
+              body: JSON.stringify({ message, language: i18n.getLanguage(), history: conversationHistory.slice(-8), ...context })
             });
-            if (!response.ok) throw new Error(`The AI service returned status ${response.status}.`);
+            if (!response.ok) throw new Error(t("assistant.error-status", { status: response.status }));
             const result = await response.json();
-            if (!result || typeof result.reply !== "string" || !result.reply.trim()) throw new Error("The AI service response did not include a reply.");
+            if (!result || typeof result.reply !== "string" || !result.reply.trim()) throw new Error(t("assistant.error-shape"));
             reply = result.reply.trim();
           }
           loadingMessage.remove();
@@ -904,8 +957,8 @@
           if (conversationHistory.length > 12) conversationHistory.splice(0, conversationHistory.length - 12);
         } catch (error) {
           loadingMessage.remove();
-          const reason = error instanceof Error ? error.message : "The AI service could not be reached.";
-          appendChatMessage(`I couldn't get a response from the configured AI service. ${reason} Please try again, or use the local bean filters.`, "error");
+          const reason = error instanceof Error ? error.message : t("assistant.error-shape");
+          appendChatMessage(t("assistant.error", { reason }), "error");
         } finally {
           byId("assistant-send").disabled = false;
           input.focus();
@@ -918,6 +971,16 @@
       document.querySelectorAll("#nav-links a").forEach(link => link.addEventListener("click", () => byId("nav-links").classList.remove("open")));
       byId("current-year").textContent = String(new Date().getFullYear());
       render();
+      syncSearchLabels();
+      window.addEventListener("beanfind:languagechange", () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", i18n.getLanguage());
+        window.history.replaceState(null, "", url);
+        syncSearchLabels();
+        render();
+        renderCompareTray();
+        if (byId("compare-dialog").open) openComparison();
+      });
 
       const bootEffects = () => {
         if (window.VANTA && window.THREE && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
